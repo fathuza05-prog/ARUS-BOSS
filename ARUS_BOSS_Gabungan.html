@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="ARUS BOSS: pusat komando tim AI untuk klip video, kampanye, dan pencatatan cuan. Data tersimpan di perangkat Anda.">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07080F">
+<title>ARUS BOSS — Tim AI Klipper, Kampanye & Cuan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFC53D'/%3E%3Cpath d='M8 22V10l8 7 8-7v12' stroke='%2307080F' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080F;--bg2:#0B0E1A;--surf:#101527;--surf2:#161D34;--surf3:#1E2745;
+  --line:rgba(255,197,61,.13);--line2:rgba(255,197,61,.32);
+  --gold:#FFC53D;--gold2:#C98A0E;--teal:#00E5C7;--lime:#A3E635;--mag:#F043A4;--blue:#4C7DFF;--coral:#FF6B5E;--vio:#8B5CF6;
+  --ok:#34D399;--warn:#FFB224;--danger:#FF5470;
+  --tx:#F2F5FF;--tx2:#98A5C4;--tx3:#5D6B8C;
+  --g-boss:linear-gradient(120deg,#C98A0E,#FFC53D 52%,#FFE9A8);
+  --g-eng:linear-gradient(120deg,#009e8a,#00E5C7 55%,#A3E635);
+  --g-create:linear-gradient(120deg,#6D4AFF,#F043A4 60%,#FFC53D);
+  --r:14px;--rs:10px;--nav:60px;--side:222px;
+  --sh:0 12px 36px -14px rgba(2,3,10,.94),0 0 0 1px rgba(255,197,61,.05);
+  --shg:0 14px 42px -12px rgba(255,197,61,.42);
+  --fd:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font-family:var(--fb);font-size:14px;line-height:1.55;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(255,197,61,.35);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0B0E1A}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#C98A0E,#FFC53D 60%,#00E5C7);border-radius:8px;border:2px solid #0B0E1A}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#FFC53D,#A3E635)}
+*{scrollbar-width:thin;scrollbar-color:#FFC53D #0B0E1A}
+h1,h2,h3,h4,.fd{font-family:var(--fd)}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font-family:inherit;color:var(--tx)}
+a{color:var(--teal);text-decoration:none}
+.mono{font-family:var(--fm)}.num{font-variant-numeric:tabular-nums}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.ic.sm{width:14px;height:14px}.ic.lg{width:22px;height:22px}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bg .aur{position:absolute;border-radius:50%;filter:blur(95px);opacity:.4;will-change:transform}
+#bg .a1{width:620px;height:620px;left:-190px;top:-230px;background:radial-gradient(circle,#6b4a00 0%,transparent 66%);animation:d1 46s ease-in-out infinite alternate}
+#bg .a2{width:540px;height:540px;right:-160px;top:14%;background:radial-gradient(circle,#005f52 0%,transparent 66%);animation:d2 54s ease-in-out infinite alternate}
+#bg .a3{width:500px;height:500px;left:36%;bottom:-260px;background:radial-gradient(circle,#5c1a4a 0%,transparent 66%);animation:d3 60s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(140px,120px) scale(1.13)}}
+@keyframes d2{to{transform:translate(-120px,160px) scale(.9)}}
+@keyframes d3{to{transform:translate(-160px,-100px) scale(1.17)}}
+#bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,197,61,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,197,61,.04) 1px,transparent 1px);background-size:58px 58px;mask-image:radial-gradient(ellipse 92% 72% at 50% 10%,#000 26%,transparent 100%)}
+#bg .grain{position:absolute;inset:-50%;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 9s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(3%,2%)}}
+#bg .vig{position:absolute;inset:0;background:radial-gradient(ellipse 125% 100% at 50% 0%,transparent 50%,rgba(2,3,9,.76) 100%)}
+/* shell */
+#side{position:fixed;left:0;top:0;bottom:0;width:var(--side);background:linear-gradient(180deg,rgba(11,14,26,.95),rgba(8,10,20,.97));backdrop-filter:blur(14px);border-right:1px solid var(--line);z-index:70;display:flex;flex-direction:column;transition:transform .26s cubic-bezier(.3,1,.4,1)}
+.logo{display:flex;align-items:center;gap:10px;padding:14px 16px;height:var(--nav);border-bottom:1px solid var(--line);cursor:pointer}
+.logo .mk{width:34px;height:34px;border-radius:10px;background:var(--g-boss);display:grid;place-items:center;box-shadow:var(--shg);flex:none}
+.logo .mk svg{width:19px;height:19px;color:#07080F}
+.logo b{font-family:var(--fd);font-size:17px;letter-spacing:.02em}
+.logo small{display:block;font-size:8.5px;color:var(--tx3);letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+#menu{padding:12px 10px;flex:1;overflow-y:auto}
+.mi{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;color:var(--tx2);font-weight:600;font-size:13px;transition:.16s;border:1px solid transparent;width:100%;text-align:left;margin-bottom:2px}
+.mi:hover{color:var(--tx);background:var(--surf2)}
+.mi.on{color:#fff;background:linear-gradient(135deg,rgba(255,197,61,.2),rgba(0,229,199,.08));border-color:rgba(255,197,61,.4)}
+.mi.on .ic{color:var(--gold)}
+.mi .bdg{margin-left:auto;font-size:9.5px;font-family:var(--fm);padding:1px 6px;border-radius:8px;background:var(--surf3);color:var(--tx2)}
+.mi .bdg.hot{background:rgba(255,197,61,.18);color:var(--gold)}
+.side-foot{border-top:1px solid var(--line);padding:11px}
+.boss-card{background:var(--surf);border:1px solid var(--line);border-radius:11px;padding:10px 11px}
+.boss-card .bc-t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.boss-card .bc-t .av{width:26px;height:26px;border-radius:8px;background:var(--g-boss);color:#07080F;display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:11px}
+.boss-card .bc-s{font-size:9.5px;color:var(--tx3);font-family:var(--fm);margin-top:6px}
+#top{position:fixed;top:0;left:var(--side);right:0;height:var(--nav);background:rgba(8,10,20,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:65;display:flex;align-items:center;gap:10px;padding:0 16px;transition:left .26s}
+#ham{display:none}
+.cmd-wrap{flex:1;position:relative;max-width:620px}
+.cmd-wrap .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--gold);width:15px;height:15px}
+#cmd{width:100%;background:var(--surf);border:1px solid var(--line2);border-radius:10px;padding:9px 12px 9px 34px;font-size:13px;font-family:var(--fm);transition:.16s}
+#cmd:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,197,61,.18)}
+#cmd::placeholder{color:var(--tx3);font-family:var(--fb)}
+.cmd-hint{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:9.5px;color:var(--tx3);font-family:var(--fm);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.conn{display:flex;gap:5px}
+.cchip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:14px;font-size:10px;font-weight:600;font-family:var(--fm);border:1px solid var(--line);background:var(--surf);color:var(--tx3);cursor:pointer;transition:.15s;white-space:nowrap}
+.cchip:hover{border-color:var(--line2);color:var(--tx)}
+.cchip .dot{width:6px;height:6px;border-radius:50%;background:var(--tx3)}
+.cchip.on{color:var(--ok);border-color:rgba(52,211,153,.35)}
+.cchip.on .dot{background:var(--ok);box-shadow:0 0 7px var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.4;transform:scale(.8)}}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:var(--rs);background:var(--surf2);border:1px solid var(--line);font-size:13px;font-weight:600;transition:.18s;white-space:nowrap;user-select:none}
+.btn:hover{border-color:var(--line2);background:var(--surf3);transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(255,197,61,.45)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.pri{background:var(--g-boss);border-color:transparent;color:#07080F;box-shadow:var(--shg)}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.eng{background:var(--g-eng);border-color:transparent;color:#04120f}
+.btn.dgr{background:rgba(255,84,112,.12);border-color:rgba(255,84,112,.4);color:#ff8ba0}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--tx2)}
+.btn.ghost:hover{color:var(--tx);background:var(--surf2);box-shadow:none}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
+.btn.xs{padding:4px 9px;font-size:11px;border-radius:7px;gap:5px}
+.btn.blk{width:100%;justify-content:center}
+.btn:disabled{opacity:.45;pointer-events:none}
+.ibtn{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;color:var(--tx2);border:1px solid transparent;transition:.16s;flex:none}
+.ibtn:hover{background:var(--surf2);color:var(--tx);border-color:var(--line)}
+.ibtn.on{color:var(--lime)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+#main{position:relative;z-index:1;margin-left:var(--side);padding:calc(var(--nav) + 18px) 18px 60px;display:grid;grid-template-columns:1fr 306px;gap:15px;align-items:start;max-width:1620px}
+.card{background:linear-gradient(165deg,var(--surf) 0%,rgba(16,21,39,.74) 100%);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);position:relative}
+.card.pad{padding:16px}
+.sect-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.sect-h h3{font-size:14.5px;display:flex;align-items:center;gap:8px}
+.sect-h h3 .ic{color:var(--gold)}
+.muted{color:var(--tx2)}.dim{color:var(--tx3)}.small{font-size:12px}.tiny{font-size:11px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:14px;background:var(--surf2);border:1px solid var(--line);font-size:10.5px;color:var(--tx2);font-weight:600;white-space:nowrap}
+.chip.mono{font-family:var(--fm);font-size:10px}
+.chip.ok{color:var(--ok);border-color:rgba(52,211,153,.3)}
+.chip.gold{color:var(--gold);border-color:rgba(255,197,61,.35);background:rgba(255,197,61,.07)}
+.chip.warn{color:var(--warn);border-color:rgba(255,178,36,.3)}
+.chip.real{color:var(--lime);border-color:rgba(163,230,53,.35);background:rgba(163,230,53,.07)}
+.reveal{animation:vin .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.view{display:none}.view.on{display:block}
+.notice{display:flex;gap:11px;padding:12px 14px;border-radius:12px;background:rgba(255,178,36,.06);border:1px solid rgba(255,178,36,.3);font-size:12.5px;color:var(--tx2);margin-bottom:14px}
+.notice .ic{color:var(--warn);flex:none;margin-top:2px}
+.notice b{color:var(--warn)}
+.notice.gold{background:rgba(255,197,61,.06);border-color:rgba(255,197,61,.3)}
+.notice.gold .ic,.notice.gold b{color:var(--gold)}
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}
+.kpi{padding:15px;overflow:hidden}
+.kpi::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,var(--kc,rgba(255,197,61,.14)),transparent 60%);pointer-events:none}
+.kpi .k-l{font-size:10px;color:var(--tx2);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.kpi .k-v{font-family:var(--fd);font-size:24px;font-weight:700;line-height:1.1}
+.kpi .k-s{font-size:10.5px;color:var(--tx3);margin-top:4px}
+.gold-txt{background:var(--g-boss);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* boss commands */
+.cmd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.cmd-card{padding:11px 12px;border-radius:11px;background:var(--surf);border:1px solid var(--line);text-align:left;transition:.16s;width:100%}
+.cmd-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 22px -12px rgba(255,197,61,.5)}
+.cmd-card code{font-family:var(--fm);font-size:11.5px;color:var(--gold);display:block;margin-bottom:3px}
+.cmd-card small{font-size:10.5px;color:var(--tx3);line-height:1.4;display:block}
+/* forms */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:10.5px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.inp,select.inp,textarea.inp{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:var(--rs);padding:9px 12px;font-size:13px;transition:.16s}
+.inp::placeholder{color:var(--tx3)}
+.inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,197,61,.16)}
+textarea.inp{resize:vertical;min-height:62px;font-family:var(--fm);font-size:12px}
+select.inp{appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2398A5C4" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>');background-repeat:no-repeat;background-position:right 10px center;padding-right:32px;cursor:pointer}
+select.inp option{background:var(--surf);color:var(--tx)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(90deg,var(--gold2),var(--gold) 55%,var(--teal))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;margin-top:-5.5px;box-shadow:0 0 0 4px rgba(255,197,61,.3),0 2px 8px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:5px;border-radius:4px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--teal))}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:none;border-radius:50%;background:#fff}
+.tgl{position:relative;display:inline-flex;align-items:center;cursor:pointer;flex:none}
+.tgl input{position:absolute;opacity:0;width:0;height:0}
+.tgl .tr{width:36px;height:20px;border-radius:12px;background:var(--surf3);border:1px solid var(--line);transition:.2s;position:relative}
+.tgl .tr::after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--tx3);transition:.2s}
+.tgl input:checked+.tr{background:var(--g-boss);border-color:transparent}
+.tgl input:checked+.tr::after{left:18px;background:#07080F}
+.pm{padding:10px 0;border-bottom:1px dashed var(--line)}
+.pm:last-child{border:none}
+.pm-h{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:600;color:var(--tx2);margin-bottom:6px}
+.pm-h .val{font-family:var(--fm);font-size:11px;color:var(--gold)}
+.pm-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;padding:6px 4px;font-size:11px;font-weight:600;color:var(--tx3);transition:.15s}
+.seg button.on{background:var(--g-boss);color:#07080F}
+.drop{border:2px dashed var(--line2);border-radius:13px;padding:26px 18px;text-align:center;transition:.2s;cursor:pointer;background:rgba(255,197,61,.03)}
+.drop:hover,.drop.over{border-color:var(--gold);background:rgba(255,197,61,.08)}
+.drop .ic{width:32px;height:32px;color:var(--gold);margin-bottom:8px}
+.drop b{display:block;font-size:14px;margin-bottom:3px}
+.drop small{color:var(--tx3);font-size:11px}
+/* campaigns */
+.camp-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.camp{padding:15px;overflow:hidden;transition:.18s}
+.camp:hover{border-color:var(--line2)}
+.camp.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.camp::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,rgba(255,197,61,.1),transparent 60%);pointer-events:none}
+.camp .c-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:9px}
+.camp .c-k{width:34px;height:34px;border-radius:10px;background:var(--g-boss);color:#07080F;display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:13px;flex:none}
+.camp b{font-size:13.5px;display:block;line-height:1.3}
+.camp .c-code{font-size:10px;color:var(--tx3);font-family:var(--fm)}
+.camp .c-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.camp .c-earn{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
+.camp .c-earn b{font-family:var(--fd);font-size:19px}
+.camp .c-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pbar{height:6px;border-radius:4px;background:rgba(255,197,61,.12);overflow:hidden}
+.pbar>i{display:block;height:100%;border-radius:4px;background:var(--g-boss);box-shadow:0 0 9px rgba(255,197,61,.5);transition:width .6s cubic-bezier(.3,1,.4,1)}
+.pbar.eng>i{background:var(--g-eng)}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--tx3);padding:8px 9px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 9px;border-bottom:1px dashed var(--line);vertical-align:middle}
+.tbl .mono{font-size:11px;color:var(--teal)}
+.tbl input.inp{padding:5px 8px;font-size:11.5px;width:92px}
+.tbl select.inp{padding:5px 26px 5px 8px;font-size:11px;background-position:right 6px center}
+.stb{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:6px;font-family:var(--fm);white-space:nowrap}
+.stb.draft{background:rgba(93,107,140,.16);color:var(--tx3)}
+.stb.submitted{background:rgba(76,125,255,.14);color:var(--blue)}
+.stb.verified{background:rgba(163,230,53,.14);color:var(--lime)}
+.stb.paid{background:rgba(255,197,61,.16);color:var(--gold)}
+/* studio */
+.studio{display:grid;grid-template-columns:1fr 274px;gap:14px;align-items:start}
+.pv-wrap{position:relative;border-radius:13px;overflow:hidden;background:#04060d;border:1px solid var(--line2);aspect-ratio:16/9}
+.pv-wrap canvas{display:block;width:100%;height:100%;object-fit:contain}
+.pv-tag{position:absolute;top:9px;left:11px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
+.pv-tag .chip{background:rgba(7,8,15,.72);backdrop-filter:blur(6px)}
+.pv-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--tx3);gap:9px;text-align:center;padding:20px}
+.pv-empty .ic{width:40px;height:40px;opacity:.5}
+.transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.playbtn{width:42px;height:42px;border-radius:50%;background:var(--g-boss);display:grid;place-items:center;color:#07080F;box-shadow:var(--shg);transition:.15s;flex:none}
+.playbtn:hover{transform:scale(1.07)}
+.tc{font-family:var(--fm);font-size:12.5px;color:var(--gold);background:var(--bg2);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+.wv-wrap{position:relative;overflow-x:auto;border-radius:11px;background:var(--bg2);border:1px solid var(--line);margin-top:11px}
+.wv-wrap canvas{display:block;cursor:crosshair;height:106px}
+.wv-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--tx3);padding:6px 2px 0}
+.wv-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.clips{display:flex;flex-direction:column;gap:9px;max-height:330px;overflow-y:auto;margin-top:11px}
+.clip{padding:11px;border-radius:11px;background:var(--surf);border:1px solid var(--line)}
+.clip .cl-t{display:flex;gap:9px;align-items:center}
+.clip .cl-th{width:52px;height:32px;border-radius:7px;flex:none;display:grid;place-items:center;background:var(--g-create);color:#fff;position:relative}
+.clip .cl-th .d{position:absolute;right:2px;bottom:1px;font-family:var(--fm);font-size:8px;background:rgba(0,0,0,.6);padding:0 3px;border-radius:3px}
+.clip b{font-size:12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip .cl-m{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.clip .cl-a{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.score{font-family:var(--fd);font-weight:700;font-size:11px;padding:1px 7px;border-radius:6px}
+/* team */
+.agents{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.agent{padding:13px;border-radius:12px;background:var(--surf);border:1px solid var(--line);position:relative;overflow:hidden}
+.agent::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,var(--ac,var(--teal))12,transparent 60%);pointer-events:none}
+.agent.working{border-color:var(--ac)}
+.agent .a-t{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.agent .a-av{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--ac)18;color:var(--ac);flex:none}
+.agent b{font-size:12.5px;display:block}
+.agent small{font-size:10px;color:var(--tx3);display:block}
+.agent .a-st{margin-left:auto;font-size:8.5px;font-family:var(--fm);font-weight:700;text-transform:uppercase;padding:2px 7px;border-radius:9px}
+.a-st.idle{color:var(--tx3);background:rgba(93,107,140,.14)}
+.a-st.working{color:var(--warn);background:rgba(255,178,36,.13)}
+.a-st.done{color:var(--lime);background:rgba(163,230,53,.13)}
+.agent .a-p{height:4px;border-radius:3px;background:rgba(255,197,61,.1);overflow:hidden}
+.agent .a-p i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.agent .a-task{font-size:10px;color:var(--tx2);margin-top:6px;min-height:15px}
+.psteps{display:flex;flex-direction:column;gap:9px}
+.pstep{display:flex;gap:11px;padding:12px;border-radius:12px;background:var(--surf);border:1px solid var(--line)}
+.pstep.active{border-color:var(--pc)}
+.pstep.done{border-color:rgba(163,230,53,.3)}
+.pstep .p-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--pc)16;color:var(--pc);flex:none}
+.pstep .p-i{flex:1;min-width:0}
+.pstep b{font-size:12.5px;display:block}
+.pstep small{font-size:10.5px;color:var(--tx3)}
+.pstep .p-p{height:4px;border-radius:3px;background:rgba(255,197,61,.1);overflow:hidden;margin-top:7px}
+.pstep .p-p i{display:block;height:100%;background:var(--pc);transition:width .3s}
+.pstep .p-st{font-size:9px;font-family:var(--fm);font-weight:700;text-transform:uppercase;color:var(--tx3);flex:none}
+/* kanban */
+.kb{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:11px;overflow-x:auto;padding-bottom:6px}
+.kcol{background:rgba(11,14,26,.6);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:200px;transition:.18s}
+.kcol.over{border-color:var(--teal);background:rgba(0,229,199,.06)}
+.kcol .k-h{display:flex;align-items:center;gap:7px;margin:-10px -10px 9px;padding:9px 12px 7px;border-top:3px solid var(--kcc);border-radius:3px;background:rgba(255,255,255,.02)}
+.kcol .k-h b{font-size:12px;font-family:var(--fd)}
+.kcol .k-h .n{font-size:10px;background:var(--surf3);border-radius:8px;padding:1px 6px;color:var(--tx2);font-family:var(--fd)}
+.kcol .k-h .ibtn{margin-left:auto;width:24px;height:24px}
+.kcard{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;cursor:grab;touch-action:none;transition:border-color .15s}
+.kcard:hover{border-color:var(--line2)}
+.kcard.dragging{opacity:.3}
+.kcard .kk-t{font-size:12px;font-weight:600;line-height:1.4;margin-bottom:7px}
+.kcard .kk-f{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--tx3)}
+.kghost{position:fixed;z-index:150;pointer-events:none;transform:rotate(3deg);box-shadow:0 22px 46px -10px rgba(0,0,0,.85),0 0 0 1.5px var(--teal);border-radius:10px;opacity:.95}
+.prio{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;text-transform:uppercase}
+/* chat */
+.chat-card{display:flex;flex-direction:column;height:calc(100vh - 240px);min-height:400px;overflow:hidden}
+.chat-h{display:flex;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px 15px;display:flex;flex-direction:column;gap:3px}
+.msg{display:flex;gap:10px;padding:6px 7px;border-radius:10px;animation:vin .3s both}
+.msg:hover{background:rgba(255,197,61,.04)}
+.msg.mine{background:rgba(255,197,61,.07)}
+.msg .m-av{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:11px;color:#07080F;flex:none}
+.msg .m-b{flex:1;min-width:0}
+.msg .m-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.msg .m-h b{font-size:12px}
+.msg .m-h time{font-size:9.5px;color:var(--tx3);font-family:var(--fm)}
+.msg .m-t{font-size:13px;color:#dbe3f7;margin-top:2px;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:linear-gradient(135deg,rgba(255,197,61,.08),rgba(0,229,199,.05));border:1px solid rgba(255,197,61,.25)}
+.daysep{display:flex;align-items:center;gap:11px;color:var(--tx3);font-size:9.5px;font-family:var(--fm);text-transform:uppercase;letter-spacing:.1em;margin:10px 0 7px}
+.daysep::before,.daysep::after{content:'';flex:1;height:1px;background:var(--line)}
+.composer{border-top:1px solid var(--line);padding:11px 13px}
+.comp-box{display:flex;align-items:flex-end;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:7px 9px}
+.comp-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,197,61,.15)}
+.comp-box textarea{flex:1;background:transparent;border:none;resize:none;max-height:100px;font-size:13px;padding:5px 3px;line-height:1.5}
+.comp-box textarea:focus{outline:none}
+.sendbtn{width:33px;height:33px;border-radius:9px;background:var(--g-boss);display:grid;place-items:center;color:#07080F;flex:none;transition:.15s}
+.sendbtn:hover{transform:scale(1.07)}
+/* code */
+.codeblock{background:#04060f;border:1px solid var(--line2);border-radius:11px;padding:13px 14px;font-family:var(--fm);font-size:10.5px;line-height:1.65;color:#9fe8c9;overflow:auto;max-height:400px;white-space:pre;position:relative}
+.codeblock .cmt{color:var(--tx3)}.codeblock .kw{color:var(--mag)}.codeblock .str{color:var(--gold)}
+.be-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.be-card{padding:15px}
+.be-card .b-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px}
+.be-card b{font-size:13.5px;display:block;margin-bottom:4px}
+.be-card p{font-size:11.5px;color:var(--tx2)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:13px}
+.tab{padding:9px 14px;font-size:12.5px;font-weight:600;color:var(--tx3);border-bottom:2px solid transparent;transition:.16s}
+.tab.on{color:#fff;border-bottom-color:var(--gold)}
+/* rail */
+.rail{display:flex;flex-direction:column;gap:13px;position:sticky;top:calc(var(--nav) + 14px)}
+.mini-agents{display:flex;flex-direction:column;gap:7px}
+.mini-a{display:flex;align-items:center;gap:8px;font-size:11.5px}
+.mini-a .ma-ic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none}
+.mini-a .ma-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-a .ma-s{font-size:8.5px;font-family:var(--fm);font-weight:700;text-transform:uppercase}
+.console{background:#03050c;border:1px solid var(--line2);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;height:330px}
+.console .c-h{display:flex;align-items:center;gap:7px;padding:8px 12px;border-bottom:1px solid var(--line);background:rgba(16,21,39,.8)}
+.console .c-h b{font-size:10.5px;font-family:var(--fm);color:var(--gold);letter-spacing:.07em}
+.console .c-h .dots{display:flex;gap:4px;margin-left:auto}
+.console .c-h .dots i{width:7px;height:7px;border-radius:50%}
+.console .c-b{flex:1;overflow-y:auto;padding:10px 12px;font-family:var(--fm);font-size:10.5px;line-height:1.65}
+.ln{display:flex;gap:6px;padding:2px 0;animation:lin .3s both}
+@keyframes lin{from{opacity:0;transform:translateX(-7px)}to{opacity:1;transform:none}}
+.ln .lt{color:var(--tx3);flex:none;font-size:9px}
+.ln .la{font-weight:600;flex:none}
+.ln .lm{color:var(--tx2);word-break:break-word}
+.ln.cmd .lm{color:var(--gold)}
+.ln.success .lm{color:var(--lime)}
+.ln.warn .lm{color:var(--warn)}
+.ln.error .lm{color:var(--danger)}
+.ln.info .lm{color:var(--teal)}
+.empty{padding:20px 14px;text-align:center;color:var(--tx3);font-size:12px}
+.empty .ic{width:30px;height:30px;opacity:.5;margin-bottom:7px}
+/* modal & toast */
+.scrim{position:fixed;inset:0;background:rgba(4,5,12,.76);backdrop-filter:blur(5px);z-index:110;display:flex;align-items:center;justify-content:center;padding:18px;animation:fin .2s both}
+@keyframes fin{from{opacity:0}}
+.modal{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:linear-gradient(170deg,#161D34,#101527);border:1px solid var(--line2);border-radius:18px;box-shadow:0 40px 100px -20px rgba(0,0,0,.9);animation:min .3s cubic-bezier(.2,1.2,.4,1) both}
+.modal.wide{max-width:780px}
+@keyframes min{from{opacity:0;transform:scale(.93) translateY(14px)}}
+.modal .mo-h{display:flex;align-items:center;gap:10px;padding:17px 20px 13px;border-bottom:1px solid var(--line)}
+.modal .mo-h h3{font-size:16px;flex:1}
+.modal .mo-b{padding:17px 20px}
+.modal .mo-f{display:flex;gap:9px;justify-content:flex-end;padding:13px 20px 17px;border-top:1px solid var(--line)}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;flex-direction:column;gap:9px;max-width:min(330px,90vw)}
+.toast{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(160deg,#161D34,#101527);border:1px solid var(--line2);border-left:3px solid var(--tc,var(--gold));border-radius:12px;padding:11px 12px;box-shadow:0 18px 44px -10px rgba(0,0,0,.85);animation:tin .35s cubic-bezier(.2,1.2,.4,1) both}
+.toast.out{animation:tout .3s both}
+@keyframes tin{from{opacity:0;transform:translateX(50px)}}
+@keyframes tout{to{opacity:0;transform:translateX(60px)}}
+.toast .ti{color:var(--tc);margin-top:1px}
+.toast .tt{flex:1;min-width:0}
+.toast b{font-size:12.5px;display:block}
+.toast small{font-size:11px;color:var(--tx2);display:block;margin-top:1px}
+.toast .ibtn{width:22px;height:22px;flex:none}
+.spin{width:14px;height:14px;border:2px solid rgba(7,8,15,.3);border-top-color:#07080F;border-radius:50%;animation:spn .7s linear infinite;flex:none}
+@keyframes spn{to{transform:rotate(360deg)}}
+@media(max-width:1340px){#main{grid-template-columns:1fr}.rail{position:static;flex-direction:row}.rail>*{flex:1}.camp-grid,.agents,.be-grid{grid-template-columns:1fr 1fr}.studio{grid-template-columns:1fr}}
+@media(max-width:1080px){:root{--side:0px}#side{transform:translateX(-100%);width:250px;box-shadow:26px 0 70px rgba(0,0,0,.6)}#side.open{transform:none}#ham{display:grid}#top{left:0}.conn{display:none}.kpis{grid-template-columns:1fr 1fr}.cmd-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){#main{padding:calc(var(--nav) + 13px) 12px 50px}.rail{flex-direction:column}.camp-grid,.agents,.be-grid,.frow,.frow3,.cmd-grid{grid-template-columns:1fr}.kb{grid-template-columns:repeat(4,220px)}.kpis{gap:9px}.kpi .k-v{font-size:20px}.logo small{display:none}.cmd-hint{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 19h16M4 19 3 8l5 4 4-7 4 7 5-4-1 11"/></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol>
+<symbol id="i-k" viewBox="0 0 24 24"><path d="M7 4v16M7 12l9-8M7 12l9 8"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.3 8.6 20 19M8.3 15.4 20 5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M16.3 5.6a2.7 2.7 0 1 1 .7 5.3M16 15.6a5 5 0 0 1 4.5 4.4"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="14" rx="1.5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.5 0-3-.4-4.2-1L3 20l1.3-4.9A8.3 8.3 0 1 1 21 11.5Z"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01" stroke-width="2.4"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0ZM12 16v5"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M12 4 7.5 8.5M12 4l4.5 4.5M4 20h16"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M9 16v-5M13 16V7M17 16v-3" stroke-width="2.4"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9Z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.6" y="5" width="3.4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M12 15l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-7-4.5 14-3.5-5.5L4 12ZM12 13.5 20 5"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5v.01M7 16.5v.01" stroke-width="2.4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 5l2.5 2.5M13.5 8.5l2.5 2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01" stroke-width="2.2"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 17H2ZM12 10v4M12 17.2v.01" stroke-width="2"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 4v5M5 13v7M12 4v2M12 10v10M19 4v8M19 16v4"/><circle cx="5" cy="11" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="14" r="2"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h3.5L12 18V6L7.5 10ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10v4h3.5L12 18V6L7.5 10ZM16 9l5 6M21 9l-5 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.4 8.4-7 10-3.6-1.6-7-5-7-10V6Z"/><path d="M9 11.5l2 2 4-4.5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4c4-2 7 2 12 0v9c-5 2-8-2-12 0"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<div id="bg"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="grid"></div><div class="grain"></div><div class="vig"></div></div>
+
+<aside id="side">
+  <div class="logo" data-act="nav" data-v="deck"><span class="mk"><svg class="ic"><use href="#i-crown"/></svg></span><span><b>ARUS BOSS</b><small>Komando Tim AI</small></span></div>
+  <div id="menu"></div>
+  <div class="side-foot">
+    <div class="boss-card">
+      <div class="bc-t"><span class="av">BO</span><span>BOSS · Anda</span></div>
+      <div class="bc-s" id="bossStat">memuat…</div>
+    </div>
+  </div>
+</aside>
+
+<header id="top">
+  <button class="ibtn" id="ham" data-act="side"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <div class="cmd-wrap">
+    <svg class="ic"><use href="#i-terminal"/></svg>
+    <input id="cmd" placeholder="Perintah BOSS… ketik: bantu" autocomplete="off">
+    <span class="cmd-hint">Enter</span>
+  </div>
+  <div class="conn">
+    <button class="cchip" id="cKonten" data-act="nav" data-v="konten"><i class="dot"></i> Konten.com</button>
+    <button class="cchip" id="cYT" data-act="nav" data-v="integrasi"><i class="dot"></i> YouTube</button>
+    <button class="cchip" id="cAI" data-act="nav" data-v="integrasi"><i class="dot"></i> OpenAI</button>
+    <button class="cchip on" id="cDB"><i class="dot"></i> Lokal</button>
+  </div>
+  <button class="ibtn on" id="sndBtn" data-act="sound" title="Suara"><svg class="ic"><use href="#i-sound"/></svg></button>
+  <button class="btn pri sm" data-act="run-pipe"><svg class="ic sm"><use href="#i-zap"/></svg> Produksi</button>
+</header>
+
+<div id="main">
+  <section id="views"></section>
+  <aside class="rail">
+    <div class="card pad">
+      <div class="sect-h"><h3><svg class="ic"><use href="#i-users"/></svg> Tim AI</h3><span class="chip mono" id="railStat">5 siap</span></div>
+      <div class="mini-agents" id="railAgents"></div>
+    </div>
+    <div class="console">
+      <div class="c-h"><svg class="ic sm" style="color:var(--gold)"><use href="#i-terminal"/></svg><b>KONSOL BOSS</b><div class="dots"><i style="background:var(--danger)"></i><i style="background:var(--warn)"></i><i style="background:var(--ok)"></i></div></div>
+      <div class="c-b" id="console"></div>
+    </div>
+  </aside>
+</div>
+
+<div id="toasts"></div>
+<div id="modal"></div>
+
+<script>
+'use strict';
+/* ============================== UTIL ============================== */
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,c)=>`<svg class="ic ${c||''}" aria-hidden="true"><use href="#${n}"/></svg>`;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3);
+const fmtT=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const money=n=>'Rp'+Math.round(n||0).toLocaleString('id-ID');
+const short=n=>n>=1e9?('Rp'+(n/1e9).toFixed(1).replace('.',',')+' M'):n>=1e6?('Rp'+(n/1e6).toFixed(1).replace('.',',')+' jt'):money(n);
+const num=n=>(n||0).toLocaleString('id-ID');
+const nowT=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const rel=ts=>{const d=Date.now()-ts;if(d<6e4)return'baru saja';if(d<36e5)return Math.floor(d/6e4)+'m lalu';if(d<864e5)return Math.floor(d/36e5)+'j lalu';return Math.floor(d/864e5)+'h lalu'};
+const dateV=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const DPR=()=>Math.min(2,window.devicePixelRatio||1);
+const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
+
+/* ============================== SOUND ============================== */
+let soundOn=true;
+const Sound=(()=>{let ctx=null,mst=null;
+ const ensure=()=>{if(!soundOn)return null;try{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();mst=ctx.createGain();mst.gain.value=.5;mst.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx}catch(e){return null}};
+ const tone=(f0,f1,d,ty,v,w)=>{const c=ensure();if(!c)return;try{const t=c.currentTime+(w||0),o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.05,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mst);o.start(t);o.stop(t+d+.05)}catch(e){}};
+ return{unlock(){ensure()},tick(){tone(300,220,.05,'square',.02)},pop(){tone(540,780,.08,'triangle',.045)},go(){tone(440,880,.12,'sine',.05);tone(880,1320,.14,'sine',.035,.08)},ok(){tone(660,660,.2,'sine',.05);tone(990,990,.28,'sine',.04,.11);tone(1320,1320,.32,'sine',.028,.22)},cash(){tone(880,1320,.14,'triangle',.05);tone(1320,1760,.2,'sine',.04,.1);tone(1760,2200,.24,'sine',.03,.22)},err(){tone(220,140,.2,'sawtooth',.03)}}})();
+document.addEventListener('pointerdown',()=>Sound.unlock(),{once:true});
+function toast(type,title,body){const b=$('#toasts');while(b.children.length>=3)b.firstChild.remove();
+ const m={ok:['i-check','#34D399'],info:['i-info','#00E5C7'],warn:['i-warn','#FFB224'],err:['i-warn','#FF5470'],cash:['i-money','#FFC53D']},[i,c]=m[type]||m.info;
+ const el=document.createElement('div');el.className='toast';el.style.setProperty('--tc',c);
+ el.innerHTML=`<span class="ti">${ic(i)}</span><div class="tt"><b>${esc(title)}</b>${body?`<small>${esc(body)}</small>`:''}</div><button class="ibtn">${ic('i-x','sm')}</button>`;
+ el.querySelector('button').onclick=()=>{el.classList.add('out');setTimeout(()=>el.remove(),300)};b.appendChild(el);
+ setTimeout(()=>{if(el.parentNode){el.classList.add('out');setTimeout(()=>el.remove(),300)}},4600)}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('ok','Disalin','')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('ok','Disalin','')}catch(_){}a.remove()}}
+function download(name,content,mime){try{const b=content instanceof Blob?content:new Blob([content],{type:mime||'application/json'});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}catch(e){toast('err','Ekspor gagal','')}}
+
+/* ============================== STORAGE ============================== */
+const IDB=(()=>{let p=null;
+ const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('arus-boss',1);
+  r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('blob'))d.createObjectStore('blob')};
+  r.onsuccess=e=>res(e.target.result);r.onerror=()=>rej(r.error)}));
+ return{
+  async get(s,k){try{const d=await open();return new Promise((res,rej)=>{const q=d.transaction(s,'readonly').objectStore(s).get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return null}},
+  async set(s,k,v){try{const d=await open();return new Promise((res,rej)=>{const t=d.transaction(s,'readwrite');t.objectStore(s).put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}catch(e){}},
+  async del(s,k){try{const d=await open();return new Promise(res=>{const t=d.transaction(s,'readwrite');t.objectStore(s).delete(k);t.oncomplete=()=>res();t.onerror=()=>res()})}catch(e){}}
+ }})();
+const CryptoLegacy=(()=>{let kp=null;const te=new TextEncoder(),td=new TextDecoder();
+ const b64=b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+ const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ async function key(){if(!(window.crypto&&crypto.subtle))return null;if(!kp)kp=(async()=>{const b=await crypto.subtle.importKey('raw',te.encode('arus-boss-key'),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('arus-salt'),iterations:50000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})();return kp}
+ return{
+  async enc(o){const j=JSON.stringify(o),k=await key();if(!k)return{m:'b64',d:btoa(unescape(encodeURIComponent(j)))};const iv=crypto.getRandomValues(new Uint8Array(12));return{m:'aes',iv:b64(iv),d:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,te.encode(j)))}},
+  async dec(p){if(!p)return[];if(p.m==='b64')return JSON.parse(decodeURIComponent(escape(atob(p.d))));const k=await key();if(!k)return[];return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(p.iv)},k,ub(p.d))))}
+ }})();
+
+/* ============================== STATE ============================== */
+const MENUS=[
+ {v:'deck',icon:'i-crown',label:'BOSS Deck'},
+ {v:'konten',icon:'i-k',label:'Konten.com',hot:true},
+ {v:'studio',icon:'i-scissors',label:'Studio Klip'},
+ {v:'team',icon:'i-users',label:'Tim AI'},
+ {v:'board',icon:'i-board',label:'Papan Tugas'},
+ {v:'chat',icon:'i-chat',label:'Chat Tim'},
+ {v:'cuan',icon:'i-money',label:'Cuan & Laporan'},
+ {v:'integrasi',icon:'i-plug',label:'Integrasi & Backend'}
+];
+const AGENTS=[
+ {id:'scout',tag:'SCT',name:'Scout',role:'Ambil kampanye & sumber',color:'#FFC53D',icon:'i-k'},
+ {id:'analyst',tag:'ANL',name:'Analyst',role:'Deteksi highlight / AI',color:'#A3E635',icon:'i-chart'},
+ {id:'clipper',tag:'CLP',name:'Clipper',role:'Potong & susun klip',color:'#00E5C7',icon:'i-scissors'},
+ {id:'editor',tag:'EDT',name:'Editor',role:'Render video nyata',color:'#F043A4',icon:'i-film'},
+ {id:'closer',tag:'CLS',name:'Closer',role:'Submit, verifikasi, cuan',color:'#4C7DFF',icon:'i-money'}
+];
+AGENTS.forEach(a=>{a.status='idle';a.prog=0;a.task=''});
+const agent=id=>AGENTS.find(a=>a.id===id);
+const TST={backlog:{l:'Backlog',c:'#5D6B8C'},proses:{l:'Dikerjakan',c:'#00E5C7'},review:{l:'QC / Review',c:'#FFB224'},selesai:{l:'Selesai',c:'#A3E635'}};
+const PRIO={rendah:'#5D6B8C',sedang:'#00E5C7',tinggi:'#FFB224',kritis:'#FF5470'};
+const MEMBERS=[{id:'boss',name:'BOSS (Anda)',role:'Owner',c:'#FFC53D'},{id:'clip1',name:'Clipper 1',role:'Kliping',c:'#00E5C7'},{id:'clip2',name:'Clipper 2',role:'Kliping',c:'#F043A4'},{id:'qc',name:'QC',role:'Quality Control',c:'#A3E635'}];
+
+let S={
+ settings:{ytKey:'',ytHandle:'',openaiKey:'',bridgeUrl:'',bridgeToken:'',rpm:25000},
+ campaigns:[],submissions:[],clips:[],tasks:[],messages:[],activity:[],ytVideos:[],
+ activeCampaign:null,sourceName:'',duration:0
+};
+let saveT=null;
+function saveLegacy(){clearTimeout(saveT);saveT=setTimeout(async()=>{try{const pack=Object.assign({},S,{messages:await Crypto.enc(S.messages)});await IDB.set('kv','state',pack)}catch(e){}},280)}
+async function loadLegacy(){try{const p=await IDB.get('kv','state');if(p){const msgs=await Crypto.dec(p.messages).catch(()=>[]);S=Object.assign(S,p,{messages:msgs});S.settings=Object.assign({ytKey:'',ytHandle:'',openaiKey:'',bridgeUrl:'',bridgeToken:'',rpm:25000},p.settings||{})}}catch(e){}}
+function act(icon,text){S.activity.unshift({id:uid(),icon,text,ts:Date.now()});if(S.activity.length>40)S.activity.length=40;save()}
+
+/* ============================== CONSOLE ============================== */
+function clog(tag,msg,type,color){const b=$('#console');if(!b)return;const l=document.createElement('div');l.className='ln '+(type||'');
+ l.innerHTML=`<span class="lt">${nowT()}</span><span class="la" style="color:${color||'var(--gold)'}">[${tag}]</span><span class="lm">${esc(msg)}</span>`;
+ b.appendChild(l);while(b.children.length>140)b.firstChild.remove();b.scrollTop=b.scrollHeight}
+const alog=(a,msg,type)=>clog(a.tag,msg,type,a.color);
+
+/* ============================== MONEY MATH ============================== */
+function campCalc(c){
+ const subs=S.submissions.filter(s=>s.campaignId===c.id);
+ const counted=subs.filter(s=>s.status==='verified'||s.status==='paid');
+ const pending=subs.filter(s=>s.status==='submitted');
+ const gross=counted.reduce((t,s)=>t+(s.views>=c.minViews?s.views/1000*c.rate:0),0);
+ const earned=Math.min(gross,c.pool);
+ const pend=Math.min(pending.reduce((t,s)=>t+(s.views>=c.minViews?s.views/1000*c.rate:0),0),Math.max(0,c.pool-earned));
+ const paid=subs.filter(s=>s.status==='paid').reduce((t,s)=>t+(s.views>=c.minViews?s.views/1000*c.rate:0),0);
+ return{subs,counted,pending,gross,earned,pend,paid:Math.min(paid,c.pool),remaining:Math.max(0,c.pool-earned),pct:c.pool?clamp(earned/c.pool*100,0,100):0,views:subs.reduce((t,s)=>t+s.views,0)};
+}
+const totalCuan=()=>S.campaigns.reduce((t,c)=>t+campCalc(c).earned,0);
+const totalPaid=()=>S.campaigns.reduce((t,c)=>t+campCalc(c).paid,0);
+const totalViews=()=>S.submissions.reduce((t,s)=>t+s.views,0);
+function subEarning(s){const c=S.campaigns.find(x=>x.id===s.campaignId);if(!c)return 0;return s.views>=c.minViews?s.views/1000*c.rate:0}
+
+/* ============================== VIDEO ENGINE (NYATA) ============================== */
+const E={video:null,blob:null,url:null,wave:[],highlights:[],canvas:null,ctx:null,actx:null,src:null,gain:null,dest:null,
+ grade:'natural',bright:100,sat:100,vol:100,ratio:'9:16',subOn:true,sub:'Gagal itu bukan akhir — itu data.',
+ sel:{in:0,out:0},sens:.6,dur:0,raf:0,lastRender:0,transcript:'',busy:false};
+const GRADES={natural:[1,1,1,''],hangat:[1.05,1.12,1,'rgba(255,170,60,.12)'],sinematik:[.95,1.16,1.08,'rgba(20,60,90,.18)'],neon:[1.1,1.42,1.05,'rgba(240,67,164,.1)'],mono:[1.05,0,1,'rgba(0,0,0,.05)']};
+function audioGraph(){if(E.src||!E.video)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;E.actx=new A();E.src=E.actx.createMediaElementSource(E.video);E.gain=E.actx.createGain();E.dest=E.actx.createMediaStreamDestination();E.src.connect(E.gain);E.gain.connect(E.actx.destination);E.gain.connect(E.dest);E.gain.gain.value=E.vol/100}catch(e){clog('SYS','Audio graph: '+e.message,'error')}}
+async function loadVideo(blob,name){
+ try{
+  if(E.url)URL.revokeObjectURL(E.url);
+  E.blob=blob;E.url=URL.createObjectURL(blob);E.highlights=[];E.transcript='';
+  const v=document.createElement('video');v.src=E.url;v.preload='auto';v.playsInline=true;v.crossOrigin='anonymous';
+  E.video=v;E.src=null;E.actx=null;
+  await new Promise((res,rej)=>{v.onloadedmetadata=()=>res();v.onerror=()=>rej(new Error('Format tidak didukung'));setTimeout(()=>rej(new Error('Timeout')),25000)});
+  E.dur=v.duration||0;S.sourceName=name;S.duration=E.dur;
+  E.sel={in:0,out:Math.min(30,E.dur)};
+  clog('SCT','Video dimuat: '+name+' · '+fmtT(E.dur)+' · '+v.videoWidth+'×'+v.videoHeight,'success','#FFC53D');
+  setAgent('scout','working',40,'Ekstraksi audio…');
+  await extractWave(blob);
+  setAgent('scout','done',100,'');
+  await IDB.set('blob','source',blob);await IDB.set('kv','sourceName',name);save();
+  toast('ok','Video siap',name+' · '+fmtT(E.dur));
+  renderView();startLoop();
+  return true;
+ }catch(e){clog('SYS','Gagal muat video: '+e.message,'error');toast('err','Gagal memuat',e.message);setAgent('scout','idle',0,'');return false}
+}
+async function extractWave(blob){
+ try{const A=window.AudioContext||window.webkitAudioContext;if(!A){E.wave=[];return}
+  const tmp=new A(),buf=await blob.arrayBuffer(),au=await tmp.decodeAudioData(buf.slice(0)),d=au.getChannelData(0);
+  const bins=240,step=Math.max(1,Math.floor(d.length/bins)),w=[];
+  for(let i=0;i<bins;i++){let s=0;const st=i*step;for(let j=0;j<step;j+=8){const v=d[st+j]||0;s+=v*v}w.push(Math.sqrt(s/(step/8)))}
+  const mx=Math.max(...w)||1;E.wave=w.map(v=>clamp(v/mx,.02,1));tmp.close();
+  alog(agent('scout'),'Audio nyata: '+au.duration.toFixed(1)+'s @ '+au.sampleRate+'Hz','info');
+ }catch(e){E.wave=[];alog(agent('scout'),'Tanpa audio terdecode — seleksi manual tersedia','warn')}
+}
+function detect(){
+ if(!E.wave.length){toast('warn','Tanpa audio','Gunakan seleksi manual.');return[]}
+ setAgent('analyst','working',30,'Analisis energi…');
+ const w=E.wave,thr=.92-E.sens*.55,wins=[];
+ for(let i=2;i<w.length-2;i++){const av=(w[i-2]+w[i-1]+w[i]+w[i+1]+w[i+2])/5,pk=Math.max(w[i-2],w[i-1],w[i],w[i+1],w[i+2]),sc=av*.65+pk*.35;if(sc>thr)wins.push({i,sc})}
+ wins.sort((a,b)=>b.sc-a.sc);const marks=[];
+ for(const x of wins){const t=x.i/w.length*E.dur;if(marks.every(m=>Math.abs(m.t-t)>Math.max(8,E.dur*.04))){marks.push({t,len:clamp(E.dur*.03,8,45),score:clamp(Math.round(x.sc*115),55,98)});if(marks.length>=8)break}}
+ marks.sort((a,b)=>a.t-b.t);E.highlights=marks;setAgent('analyst','done',100,'');drawWave();
+ alog(agent('analyst'),marks.length+' highlight dari energi audio asli','success');Sound.ok();
+ toast('ok','Highlight terdeteksi',marks.length+' segmen.');return marks;
+}
+function cropRect(){const v=E.video;if(!v)return{sx:0,sy:0,sw:1,sh:1};const vw=v.videoWidth,vh=v.videoHeight,[aw,ah]=E.ratio.split(':').map(Number),tg=aw/ah,sr=vw/vh;
+ let sw,sh,sx,sy;if(sr>tg){sh=vh;sw=vh*tg;sx=(vw-sw)/2;sy=0}else{sw=vw;sh=vw/tg;sx=0;sy=(vh-sh)/2}return{sx,sy,sw,sh}}
+function drawFrame(){
+ const cv=E.canvas,ctx=E.ctx,v=E.video;if(!cv||!ctx)return;const W=cv.width,H=cv.height;
+ ctx.fillStyle='#04060d';ctx.fillRect(0,0,W,H);if(!v||v.readyState<2)return;
+ const g=GRADES[E.grade]||GRADES.natural;
+ ctx.save();try{ctx.filter=`brightness(${g[0]*E.bright/100}) saturate(${g[1]*E.sat/100}) contrast(${g[2]})`}catch(e){}
+ const c=cropRect(),[aw,ah]=E.ratio.split(':').map(Number),tg=aw/ah;
+ let dw=W,dh=W/tg;if(dh>H){dh=H;dw=H*tg}const dx=(W-dw)/2,dy=(H-dh)/2;
+ try{ctx.drawImage(v,c.sx,c.sy,c.sw,c.sh,dx,dy,dw,dh)}catch(e){}
+ ctx.restore();
+ if(g[3]){ctx.fillStyle=g[3];ctx.fillRect(dx,dy,dw,dh)}
+ if(E.subOn&&E.sub){const fs=Math.round(H*.045);ctx.font=`600 ${fs}px Inter`;const tw=ctx.measureText(E.sub).width;
+  const bx=W/2-tw/2-14,by=dy+dh-fs*2.3;ctx.fillStyle='rgba(4,6,13,.74)';ctx.fillRect(bx,by,tw+28,fs*1.7);
+  ctx.fillStyle='#FFC53D';ctx.fillText(E.sub,W/2-tw/2,by+fs*1.15)}
+ ctx.fillStyle='rgba(242,245,255,.85)';ctx.font=`600 ${Math.round(H*.028)}px JetBrains Mono`;
+ ctx.fillText(fmtT(v.currentTime)+' / '+fmtT(E.dur),12,H-12);
+ const camp=S.campaigns.find(c=>c.id===S.activeCampaign);
+ if(camp){ctx.fillStyle='#FFC53D';ctx.font='700 '+Math.round(H*.026)+'px Space Grotesk';ctx.fillText('KONTEN.COM · '+camp.code,12,26)}
+}
+function startLoop(){cancelAnimationFrame(E.raf);const l=()=>{if($('#pv')){drawFrame();const t=$('#tc');if(t&&E.video)t.textContent=fmtT(E.video.currentTime)+' / '+fmtT(E.dur)}E.raf=requestAnimationFrame(l)};E.raf=requestAnimationFrame(l)}
+function sizeWave(){const wrap=$('#wvWrap'),cv=$('#wave');if(!wrap||!cv)return;const w=Math.max(540,wrap.clientWidth);
+ cv.style.width=w+'px';cv.width=w*DPR();cv.height=106*DPR();cv.getContext('2d').setTransform(DPR(),0,0,DPR(),0,0);drawWave()}
+function drawWave(){const cv=$('#wave');if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width/DPR(),H=106;ctx.clearRect(0,0,W,H);
+ const x=t=>E.dur?t/E.dur*W:0;
+ if(E.wave.length){E.wave.forEach((v,i)=>{const bx=i/E.wave.length*W,bw=W/E.wave.length,h=v*(H-26),t=i/E.wave.length*E.dur;
+  const inSel=t>=E.sel.in&&t<=E.sel.out;ctx.fillStyle=inSel?'rgba(255,197,61,.9)':'rgba(0,229,199,'+(.28+v*.55)+')';
+  ctx.fillRect(bx+bw*.18,(H-12-h)/2+3,Math.max(1,bw*.64),h)})}
+ else{ctx.fillStyle='rgba(93,107,140,.6)';ctx.font='11px JetBrains Mono';ctx.fillText('muat video untuk melihat gelombang audio asli',12,H/2)}
+ ctx.fillStyle='rgba(255,197,61,.1)';ctx.fillRect(x(E.sel.in),0,x(E.sel.out)-x(E.sel.in),H);
+ [E.sel.in,E.sel.out].forEach(t=>{ctx.fillStyle='#FFC53D';ctx.fillRect(x(t)-1.5,0,3,H);ctx.beginPath();ctx.moveTo(x(t)-6,0);ctx.lineTo(x(t)+6,0);ctx.lineTo(x(t),9);ctx.closePath();ctx.fill()});
+ E.highlights.forEach(m=>{const mx=x(m.t);ctx.fillStyle='rgba(163,230,53,.13)';ctx.fillRect(x(m.t-m.len/2),0,x(m.t+m.len/2)-x(m.t-m.len/2),H);
+  ctx.save();ctx.translate(mx,11);ctx.rotate(Math.PI/4);ctx.fillStyle='#A3E635';ctx.fillRect(-4.5,-4.5,9,9);ctx.restore();
+  ctx.fillStyle='#A3E635';ctx.font='600 9px JetBrains Mono';ctx.fillText(m.score,mx+7,14)});
+ if(E.video){const px=x(E.video.currentTime);ctx.fillStyle='#F043A4';ctx.fillRect(px-1,0,2,H)}
+ ctx.fillStyle='rgba(93,107,140,.9)';ctx.font='9px JetBrains Mono';
+ const st=E.dur>600?120:E.dur>120?30:10;for(let t=0;t<=E.dur;t+=st)ctx.fillText(fmtT(t),x(t)+3,H-3);
+ const si=$('#selInfo');if(si)si.innerHTML=`IN ${fmtT(E.sel.in)} → OUT ${fmtT(E.sel.out)} · <b style="color:var(--lime)">${fmtT(E.sel.out-E.sel.in)}</b>`;
+}
+const seeked=v=>new Promise(res=>{const h=()=>{v.removeEventListener('seeked',h);res()};v.addEventListener('seeked',h);setTimeout(res,3500)});
+function pickMime(){for(const m of['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;return''}
+async function renderSeg(seg,sub,onProg){
+ if(!E.video)throw new Error('Tidak ada video');
+ if(!window.MediaRecorder)throw new Error('MediaRecorder tidak didukung');
+ audioGraph();if(E.actx&&E.actx.state==='suspended')await E.actx.resume();
+ if(E.gain)E.gain.gain.value=E.vol/100;
+ const mime=pickMime();if(!mime)throw new Error('Codec WebM tidak tersedia');
+ const st=E.canvas.captureStream(30),tracks=[...st.getVideoTracks()];
+ if(E.dest)tracks.push(...E.dest.stream.getAudioTracks());
+ const rec=new MediaRecorder(new MediaStream(tracks),{mimeType:mime,videoBitsPerSecond:6e6}),chunks=[];
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ const done=new Promise(r=>rec.onstop=r);
+ const old=E.sub;if(sub)E.sub=sub;
+ E.video.currentTime=seg.in;await seeked(E.video);
+ rec.start(120);const t0=performance.now();await E.video.play();
+ await new Promise(res=>{const chk=()=>{const c=E.video.currentTime,p=clamp((c-seg.in)/(seg.out-seg.in),0,1);if(onProg)onProg(p);
+  if(c>=seg.out||E.video.ended){res();return}requestAnimationFrame(chk)};requestAnimationFrame(chk)});
+ E.video.pause();rec.stop();await done;E.sub=old;E.lastRender=(performance.now()-t0)/1000;
+ return new Blob(chunks,{type:mime});
+}
+
+/* ============================== CLIPS ============================== */
+function makeClips(n,campaignId){
+ if(!E.video){toast('warn','Belum ada video','Muat sumber dulu.');return[]}
+ const marks=E.highlights.length?E.highlights:[{t:E.dur*.25,len:22,score:74},{t:E.dur*.55,len:22,score:71},{t:E.dur*.8,len:22,score:69}];
+ const out=[];
+ for(let i=0;i<n;i++){const m=marks[i%marks.length];
+  const inT=m.start!=null?m.start:clamp(m.t-m.len/2+i*2,0,Math.max(0,E.dur-3));
+  const outT=m.end!=null?m.end:clamp(inT+m.len,inT+3,E.dur);
+  const c={id:uid(),title:(m.title||('Klip '+(S.clips.length+out.length+1))),in:inT,out:outT,ratio:E.ratio,score:m.score||75,
+   sub:m.caption||E.sub,campaignId:campaignId||S.activeCampaign||null,hasFile:false,ts:Date.now()};
+  out.push(c)}
+ S.clips=S.clips.concat(out);save();renderView();
+ alog(agent('clipper'),out.length+' klip disusun'+(campaignId?' untuk kampanye '+(S.campaigns.find(c=>c.id===campaignId)||{}).code:''),'success');
+ Sound.pop();return out;
+}
+async function renderClip(c,onProg){
+ setAgent('editor','working',0,'Render '+c.title);
+ alog(agent('editor'),'Render nyata: '+c.title+' ('+fmtT(c.out-c.in)+')','info');
+ const blob=await renderSeg({in:c.in,out:c.out},c.sub,p=>{setAgent('editor','working',Math.round(p*100),'Render '+c.title);if(onProg)onProg(p)});
+ await IDB.set('blob','clip:'+c.id,blob);
+ c.hasFile=true;setAgent('editor','done',100,'');save();
+ alog(agent('editor'),'Selesai: '+c.title+' · '+(blob.size/1048576).toFixed(2)+' MB · '+E.lastRender.toFixed(1)+'s','success');
+ return blob;
+}
+async function clipBlob(c){return await IDB.get('blob','clip:'+c.id)}
+
+/* ============================== KONTEN.COM ============================== */
+async function pullCampaigns(){
+ const{bridgeUrl,bridgeToken}=S.settings;
+ if(!bridgeUrl){toast('warn','Bridge belum diatur','Isi URL bridge di Integrasi, atau impor manual.');navTo('konten');return}
+ setAgent('scout','working',30,'Menarik kampanye…');
+ try{
+  const res=await fetch(bridgeUrl.replace(/\/$/,'')+'/campaigns',{headers:bridgeToken?{Authorization:'Bearer '+bridgeToken}:{}});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const data=await res.json();const arr=Array.isArray(data)?data:(data.campaigns||[]);
+  let added=0;
+  arr.forEach(x=>{const code=String(x.code||x.id||uid()).toUpperCase();
+   if(S.campaigns.some(c=>c.code===code))return;
+   S.campaigns.push({id:uid(),code,name:x.name||x.title||('Kampanye '+code),sourceUrl:x.sourceUrl||x.source||'',
+    rate:+x.rate||+x.rpm||20000,pool:+x.pool||+x.budget||5000000,minViews:+x.minViews||1000,
+    deadline:x.deadline?new Date(x.deadline).getTime():Date.now()+7*864e5,
+    platforms:x.platforms||['TikTok','Reels','Shorts'],req:x.requirements||'',status:'aktif',ts:Date.now()});added++});
+  save();setAgent('scout','done',100,'');renderView();
+  alog(agent('scout'),added+' kampanye baru ditarik dari bridge ('+arr.length+' diterima)','success');
+  Sound.ok();toast('ok','Kampanye ditarik',added+' baru dari bridge Anda.');
+ }catch(e){setAgent('scout','idle',0,'');alog(agent('scout'),'Bridge gagal: '+e.message+' — pakai impor manual.','error');toast('err','Bridge gagal',e.message)}
+}
+function parseBrief(txt){
+ const lines=txt.split('\n').map(l=>l.trim()).filter(Boolean);
+ const grab=re=>{const m=txt.match(re);if(!m)return null;return +String(m[1]).replace(/[.,]/g,'')};
+ const rate=grab(/Rp\s?([\d.,]+)\s*(?:per|\/)\s*(?:1000|1k|seribu)/i)||grab(/RPM\s*[:=]?\s*Rp?\s?([\d.,]+)/i)||20000;
+ const pool=grab(/(?:pool|budget|total\s*(?:hadiah|bonus|bayar))\s*[:=]?\s*Rp\s?([\d.,]+)/i)||5000000;
+ const minV=grab(/min(?:imal)?\s*(?:views|tayangan)\s*[:=]?\s*([\d.,]+)/i)||1000;
+ const url=(txt.match(/https?:\/\/[^\s)]+/)||[''])[0];
+ const dl=txt.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+ const deadline=dl?new Date(+dl[3],+dl[2]-1,+dl[1]).getTime():Date.now()+7*864e5;
+ const plats=['TikTok','Reels','Shorts','Instagram'].filter(p=>new RegExp(p,'i').test(txt));
+ return{name:lines[0]?lines[0].slice(0,70):'Kampanye Baru',rate,pool,minViews:minV,sourceUrl:url,deadline,platforms:plats.length?plats:['TikTok','Reels','Shorts'],req:txt.slice(0,400)};
+}
+function importJSON(txt){
+ const data=JSON.parse(txt);const arr=Array.isArray(data)?data:(data.campaigns||[]);let n=0;
+ arr.forEach(x=>{const code=String(x.code||x.id||uid()).toUpperCase();if(S.campaigns.some(c=>c.code===code))return;
+  S.campaigns.push({id:uid(),code,name:x.name||'Kampanye '+code,sourceUrl:x.sourceUrl||'',rate:+x.rate||20000,pool:+x.pool||5000000,
+   minViews:+x.minViews||1000,deadline:x.deadline?new Date(x.deadline).getTime():Date.now()+7*864e5,
+   platforms:x.platforms||['TikTok'],req:x.requirements||'',status:'aktif',ts:Date.now()});n++});
+ save();return n;
+}
+function importCSV(txt){
+ const lines=txt.trim().split(/\r?\n/);const head=lines[0].split(/[,;\t]/).map(h=>h.trim().toLowerCase());
+ const ix=k=>head.findIndex(h=>h.includes(k));
+ const ci=ix('campaign')>=0?ix('campaign'):ix('kode'),pi=ix('platform'),ui=ix('url'),vi=ix('view');
+ if(ci<0||vi<0)throw new Error('CSV butuh kolom campaign/kode dan views');
+ let n=0,views=0;
+ for(let i=1;i<lines.length;i++){const c=lines[i].split(/[,;\t]/);if(c.length<2)continue;
+  const code=(c[ci]||'').trim().toUpperCase();const camp=S.campaigns.find(x=>x.code===code);if(!camp)continue;
+  const v=+String(c[vi]).replace(/[.,\s]/g,'')||0;
+  S.submissions.push({id:uid(),campaignId:camp.id,clipTitle:'Impor '+i,platform:pi>=0?(c[pi]||'TikTok').trim():'TikTok',
+   url:ui>=0?(c[ui]||'').trim():'',views:v,status:'verified',ts:Date.now()});n++;views+=v}
+ save();return{n,views};
+}
+function addSubmission(campaignId,clip,platform){
+ const s={id:uid(),campaignId,clipId:clip?clip.id:null,clipTitle:clip?clip.title:'Klip manual',platform:platform||'TikTok',url:'',views:0,status:'draft',ts:Date.now()};
+ S.submissions.push(s);save();return s;
+}
+
+/* ============================== YOUTUBE / OPENAI ============================== */
+async function ytPull(){
+ const{ytKey,ytHandle}=S.settings;
+ if(!ytKey||!ytHandle){toast('warn','Lengkapi YouTube','Isi API key & handle di Integrasi.');return}
+ try{
+  clog('CLS','YouTube Data API v3…','info','#4C7DFF');
+  const h=ytHandle.replace(/^@/,'');
+  const cr=await fetch(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&forHandle=${encodeURIComponent(h)}&key=${ytKey}`);
+  const cd=await cr.json();if(cd.error)throw new Error(cd.error.message);if(!cd.items?.length)throw new Error('Channel tidak ditemukan');
+  const up=cd.items[0].contentDetails.relatedPlaylists.uploads;
+  const pr=await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=${up}&maxResults=20&key=${ytKey}`);
+  const pd=await pr.json();if(pd.error)throw new Error(pd.error.message);
+  const ids=pd.items.map(i=>i.contentDetails.videoId).join(',');
+  const vr=await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet&id=${ids}&key=${ytKey}`);
+  const vd=await vr.json();if(vd.error)throw new Error(vd.error.message);
+  S.ytVideos=vd.items.map(v=>({id:v.id,title:v.snippet.title,views:+v.statistics.viewCount||0,likes:+v.statistics.likeCount||0}));
+  save();renderView();Sound.ok();
+  clog('CLS',S.ytVideos.length+' video asli · '+num(S.ytVideos.reduce((t,v)=>t+v.views,0))+' views','success','#4C7DFF');
+  toast('ok','YouTube terhubung',cd.items[0].snippet.title);
+ }catch(e){clog('SYS','YouTube: '+e.message,'error');toast('err','YouTube gagal',e.message)}
+}
+async function aiAnalyzeOpenAI(){
+ if(!S.settings.openaiKey||!E.blob)return null;
+ setAgent('analyst','working',25,'Whisper API…');
+ const f=new FormData();f.append('file',E.blob,S.sourceName||'a.mp4');f.append('model','whisper-1');f.append('response_format','verbose_json');
+ const r=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+S.settings.openaiKey},body:f});
+ if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error?.message||'HTTP '+r.status)}
+ const tr=await r.json();E.transcript=tr.text||'';E.segs=(tr.segments||[]).map(s=>({start:s.start,end:s.end,text:(s.text||'').trim()}));
+ alog(agent('analyst'),'Transkrip asli: '+E.transcript.length+' karakter','success');
+ setAgent('analyst','working',65,'GPT pilih segmen…');
+ const g=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+S.settings.openaiKey,'Content-Type':'application/json'},
+  body:JSON.stringify({model:'gpt-4o-mini',temperature:.4,messages:[{role:'user',content:'Pilih 6 segmen klip viral 30-60 detik dari transkrip ini. Balas JSON array [{"start":detik,"end":detik,"title":"...","caption":"...","score":0-100}]. Transkrip:\n'+E.transcript.slice(0,12000)}]})});
+ if(!g.ok){const e=await g.json().catch(()=>({}));throw new Error(e.error?.message||'HTTP '+g.status)}
+ const gd=await g.json();const m=gd.choices[0].message.content.match(/\[[\s\S]*\]/);
+ if(!m)return null;const segs=JSON.parse(m[0]);
+ E.highlights=segs.map(s=>({t:(s.start+s.end)/2,len:clamp(s.end-s.start,8,60),score:s.score||82,title:s.title,caption:s.caption,start:s.start,end:s.end}));
+ alog(agent('analyst'),'GPT memilih '+segs.length+' segmen (nyata)','success');
+ return segs;
+}
+
+/* ============================== PIPELINE ============================== */
+const PSTEPS=[
+ {a:'scout',t:'Scout — Sumber & Kampanye',d:'Pastikan sumber video & kampanye aktif'},
+ {a:'analyst',t:'Analyst — Deteksi Highlight',d:'Whisper+GPT bila ada kunci, else energi audio asli'},
+ {a:'clipper',t:'Clipper — Susun Klip',d:'Buat N klip terikat kampanye'},
+ {a:'editor',t:'Editor — Render Nyata',d:'Render tiap klip jadi file WebM'},
+ {a:'closer',t:'Closer — Submit & Cuan',d:'Buat submission, hitung estimasi cuan'}
+];
+let pipeRun=false,pipeAbort=false,pipeState={active:-1,done:[],prog:0};
+function setAgent(id,st,prog,task){const a=agent(id);a.status=st;if(prog!=null)a.prog=prog;if(task!=null)a.task=task;renderRail();if($('#view-team')?.classList.contains('on'))renderTeamAgents()}
+async function runPipeline(n,campId){
+ if(pipeRun){toast('warn','Pipeline berjalan','Tunggu atau hentikan.');return}
+ if(!E.video){toast('warn','Belum ada video','Buka Studio → muat sumber.');navTo('studio');return}
+ pipeRun=true;pipeAbort=false;pipeState={active:-1,done:[],prog:0};
+ const cid=campId||S.activeCampaign;const camp=S.campaigns.find(c=>c.id===cid);
+ n=clamp(n||3,1,6);
+ clog('BOSS','PRODUKSI '+n+' klip'+(camp?' untuk '+camp.code:'')+' — mulai','cmd');Sound.go();
+ navTo('team');
+ try{
+  pipeState={active:0,done:[],prog:50};renderPipe();setAgent('scout','working',50,'Verifikasi sumber');
+  alog(agent('scout'),'Sumber: '+S.sourceName+' · '+fmtT(E.dur)+(camp?' · kampanye '+camp.code:''),'info');
+  if(!E.wave.length)await extractWave(E.blob);
+  await wait(250);if(pipeAbort)throw new Error('abort');
+  setAgent('scout','done',100,'');pipeState.done.push(0);
+  pipeState={active:1,done:[0],prog:20};renderPipe();
+  let ai=false;
+  if(AI.ready()){try{await aiAnalyze();ai=true}catch(e){alog(agent('analyst'),'OpenAI: '+e.message+' → fallback lokal','warn')}}
+  if(!ai)detect();
+  if(pipeAbort)throw new Error('abort');
+  setAgent('analyst','done',100,'');pipeState.done.push(0,1);
+  pipeState={active:2,done:[0,1],prog:50};renderPipe();
+  const made=makeClips(n,cid);
+  await wait(250);if(pipeAbort)throw new Error('abort');
+  setAgent('clipper','done',100,'');pipeState.done.push(0,1,2);
+  pipeState={active:3,done:[0,1,2],prog:0};renderPipe();
+  for(let i=0;i<made.length;i++){
+   if(pipeAbort)throw new Error('abort');
+   await renderClip(made[i],p=>{pipeState.prog=Math.round((i+p)/made.length*100);renderPipe()});
+   renderView();
+  }
+  pipeState.done.push(3);
+  pipeState={active:4,done:[0,1,2,3],prog:50};renderPipe();setAgent('closer','working',50,'Menyiapkan submission');
+  if(camp){made.forEach(c=>addSubmission(camp.id,c,(camp.platforms||['TikTok'])[0]));
+   const cc=campCalc(camp);
+   alog(agent('closer'),made.length+' submission dibuat · pool tersisa '+short(cc.remaining),'success');
+   act('i-money','Produksi '+made.length+' klip untuk '+camp.code);}
+  else alog(agent('closer'),'Klip siap. Ikat ke kampanye di menu Konten.com untuk mulai cuan.','warn');
+  await wait(250);setAgent('closer','done',100,'');pipeState.done.push(4);pipeState.active=-1;renderPipe();
+  save();renderView();Sound.cash();
+  toast('cash','Produksi selesai',made.length+' klip nyata terender'+(camp?' · submit ke '+camp.code:''));
+  clog('BOSS','SELESAI — '+made.length+' klip siap tayang.','success');
+ }catch(e){
+  if(e.message==='abort'){clog('BOSS','Pipeline dihentikan.','warn');toast('warn','Dihentikan','')}
+  else{clog('SYS','Pipeline gagal: '+e.message,'error');toast('err','Gagal',e.message)}
+  AGENTS.forEach(a=>{if(a.status==='working')setAgent(a.id,'idle',0,'')});
+ }
+ pipeRun=false;renderView();
+}
+
+/* ============================== BOSS COMMANDS ============================== */
+const CMDS=[
+ {c:'bantu',d:'Daftar semua perintah BOSS',f:()=>{clog('BOSS','Perintah tersedia:','cmd');CMDS.forEach(x=>clog('·',x.c+' — '+x.d,'info'));toast('info','Perintah ditampilkan','Lihat Konsol BOSS di kanan.')}},
+ {c:'status',d:'Ringkasan cuan, kampanye, klip, tim',f:()=>{
+   clog('BOSS','Cuan terkunci: '+money(totalCuan())+' · Dibayar: '+money(totalPaid()),'success');
+   clog('BOSS','Kampanye: '+S.campaigns.length+' · Klip: '+S.clips.length+' ('+S.clips.filter(c=>c.hasFile).length+' terender)','info');
+   clog('BOSS','Submission: '+S.submissions.length+' · Views: '+num(totalViews()),'info');
+   clog('BOSS','Sumber: '+(S.sourceName||'belum ada')+' · Tim: '+AGENTS.filter(a=>a.status==='working').length+' bekerja','info');
+   toast('info','Status dicetak','Lihat Konsol BOSS.')}},
+ {c:'produksi <jumlah> [kode]',d:'Tim AI produksi N klip, opsional ikat kampanye',f:async a=>{
+   const n=parseInt(a[0])||3;let cid=S.activeCampaign;
+   if(a[1]){const c=S.campaigns.find(x=>x.code.toUpperCase()===a[1].toUpperCase());if(c)cid=c.id;else{toast('warn','Kode tidak ada',a[1]);return}}
+   await runPipeline(n,cid)}},
+ {c:'deteksi',d:'Deteksi highlight dari audio asli',f:()=>{if(!E.video){toast('warn','Belum ada video','');return}detect();navTo('studio')}},
+ {c:'klip <jumlah>',d:'Buat N klip dari highlight (tanpa render)',f:a=>{makeClips(clamp(parseInt(a[0])||3,1,12));navTo('studio')}},
+ {c:'render semua',d:'Render semua klip jadi file nyata',f:async()=>{
+   const todo=S.clips.filter(c=>!c.hasFile);if(!todo.length){toast('info','Semua sudah terender','');return}
+   clog('BOSS','Render '+todo.length+' klip…','cmd');
+   for(const c of todo){try{await renderClip(c);renderView()}catch(e){clog('SYS','Render gagal: '+e.message,'error');break}}
+   Sound.cash();toast('ok','Render selesai','') }},
+ {c:'unduh semua',d:'Unduh semua klip terender + metadata',f:async()=>{
+   const done=S.clips.filter(c=>c.hasFile);if(!done.length){toast('warn','Belum ada file','Jalankan: render semua');return}
+   for(const c of done){const b=await clipBlob(c);if(b)download(c.title.replace(/[^\w\-]+/g,'_').toLowerCase()+'.webm',b);await wait(350)}
+   exportMeta();toast('ok','Diunduh',done.length+' file + metadata')}},
+ {c:'tarik kampanye',d:'Tarik kampanye dari bridge Konten.com',f:()=>pullCampaigns()},
+ {c:'impor',d:'Buka dialog impor kampanye / CSV views',f:()=>openImport()},
+ {c:'kampanye <kode> <rate> <pool>',d:'Buat kampanye cepat (Rp/1000 views, pool Rp)',f:a=>{
+   if(a.length<3){toast('warn','Format','kampanye K01 25000 10000000');return}
+   const code=a[0].toUpperCase();if(S.campaigns.some(c=>c.code===code)){toast('warn','Kode sudah ada',code);return}
+   const c={id:uid(),code,name:'Kampanye '+code,sourceUrl:'',rate:+a[1]||20000,pool:+a[2]||5000000,minViews:1000,
+    deadline:Date.now()+7*864e5,platforms:['TikTok','Reels','Shorts'],req:'',status:'aktif',ts:Date.now()};
+   S.campaigns.push(c);S.activeCampaign=c.id;save();renderView();Sound.cash();
+   clog('BOSS','Kampanye '+code+' dibuat · rate '+money(c.rate)+'/1k · pool '+short(c.pool),'success');
+   toast('cash','Kampanye dibuat',code)}},
+ {c:'pakai <kode>',d:'Set kampanye aktif untuk produksi',f:a=>{
+   const c=S.campaigns.find(x=>x.code.toUpperCase()===(a[0]||'').toUpperCase());
+   if(!c){toast('warn','Kode tidak ditemukan',a[0]||'');return}
+   S.activeCampaign=c.id;save();renderView();Sound.tick();clog('BOSS','Kampanye aktif: '+c.code,'cmd');toast('ok','Kampanye aktif',c.code)}},
+ {c:'submit <kode> <platform> <views> [url]',d:'Catat tayangan klip → hitung cuan',f:a=>{
+   const c=S.campaigns.find(x=>x.code.toUpperCase()===(a[0]||'').toUpperCase());
+   if(!c){toast('warn','Kode tidak ada',a[0]||'');return}
+   const s={id:uid(),campaignId:c.id,clipTitle:'Submit BOSS',platform:a[1]||'TikTok',url:a[3]||'',views:+a[2]||0,status:'verified',ts:Date.now()};
+   S.submissions.push(s);save();renderView();Sound.cash();
+   const earn=subEarning(s);
+   clog('BOSS','Submit '+c.code+' · '+num(s.views)+' views → '+money(earn),'success');
+   toast('cash','Cuan tercatat',money(earn)+' dari '+num(s.views)+' views')}},
+ {c:'cuan',d:'Hitung & tampilkan rekap cuan per kampanye',f:()=>{
+   if(!S.campaigns.length){toast('info','Belum ada kampanye','');return}
+   S.campaigns.forEach(c=>{const k=campCalc(c);clog('BOSS',c.code+': terkunci '+money(k.earned)+' / pool '+short(c.pool)+' · sisa '+short(k.remaining),'success')});
+   clog('BOSS','TOTAL: '+money(totalCuan())+' (dibayar '+money(totalPaid())+')','cmd');navTo('cuan')}},
+ {c:'lapor',d:'Ekspor laporan cuan + metadata (JSON)',f:()=>{exportReport();exportMeta()}},
+ {c:'youtube',d:'Tarik statistik asli channel YouTube Anda',f:()=>ytPull()},
+ {c:'tugas <judul> @<penugasan>',d:'Buat tugas di papan (boss/clip1/clip2/qc)',f:a=>{
+   const raw=a.join(' ');const m=raw.match(/@(\w+)/);const who=m?m[1]:'clip1';
+   const title=raw.replace(/@\w+/,'').trim();if(!title){toast('warn','Judul kosong','');return}
+   S.tasks.push({id:uid(),title,assignee:MEMBERS.some(x=>x.id===who)?who:'clip1',status:'backlog',prio:'sedang',
+    due:Date.now()+3*864e5,order:S.tasks.filter(t=>t.status==='backlog').length,campaignId:S.activeCampaign,ts:Date.now()});
+   save();renderView();Sound.pop();clog('BOSS','Tugas dibuat: '+title+' → '+who,'success');toast('ok','Tugas dibuat',title)}},
+ {c:'chat <pesan>',d:'Kirim instruksi ke chat tim (terenkripsi)',f:a=>{
+   const t=a.join(' ');if(!t)return;S.messages.push({id:uid(),uid:'boss',text:t,ts:Date.now()});save();
+   clog('BOSS','Pesan terkirim ke tim','cmd');navTo('chat');setTimeout(()=>botReply(t),700)}},
+ {c:'buka <menu>',d:'deck|konten|studio|team|board|chat|cuan|integrasi',f:a=>{
+   const v=(a[0]||'').toLowerCase();if(MENUS.some(m=>m.v===v)){navTo(v);clog('BOSS','Membuka '+v,'cmd')}else toast('warn','Menu tidak ada',v)}},
+ {c:'hentikan',d:'Hentikan pipeline yang berjalan',f:()=>{pipeAbort=true;clog('BOSS','Menghentikan pipeline…','warn')}},
+ {c:'reset',d:'Bersihkan semua data lokal (hati-hati)',f:()=>confirmReset()}
+];
+function runCmd(raw){
+ const line=raw.trim();if(!line)return;
+ clog('BOSS','> '+line,'cmd');
+ const parts=line.split(/\s+/);const head=parts[0].toLowerCase();
+ let best=null,bestLen=0;
+ CMDS.forEach(x=>{const key=x.c.split(' ')[0].toLowerCase();
+  const two=x.c.split(' ').slice(0,2).join(' ').toLowerCase();
+  if(two.includes('<')===false&&line.toLowerCase().startsWith(two)&&two.length>bestLen){best=x;bestLen=two.length}
+  else if(key===head&&1>bestLen){best=x;bestLen=1}});
+ if(!best){clog('SYS','Perintah tidak dikenal: '+head+' — ketik "bantu"','error');Sound.err();toast('warn','Perintah tidak dikenal','Ketik: bantu');return}
+ const args=parts.slice(bestLen?best.c.split(' ').slice(0,bestLen).join(' ').split(' ').length:1);
+ try{const r=best.f(args);if(r&&r.catch)r.catch(e=>clog('SYS','Gagal: '+e.message,'error'))}catch(e){clog('SYS','Gagal: '+e.message,'error')}
+}
+
+/* ============================== EXPORTS ============================== */
+function exportMeta(){
+ const m={app:'ARUS BOSS',generatedAt:new Date().toISOString(),source:S.sourceName,duration:E.dur,
+  grade:{preset:E.grade,bright:E.bright,sat:E.sat},ratio:E.ratio,
+  campaigns:S.campaigns,submissions:S.submissions.map(s=>Object.assign({},s,{earning:subEarning(s)})),
+  clips:S.clips.map(c=>({title:c.title,in:c.in,out:c.out,ratio:c.ratio,score:c.score,campaignId:c.campaignId,hasFile:c.hasFile})),
+  highlights:E.highlights,transcript:E.transcript||null,tasks:S.tasks,youtube:S.ytVideos};
+ download('arus-boss-metadata.json',JSON.stringify(m,null,2));Sound.pop();toast('ok','Metadata diekspor','')}
+function exportReport(){
+ const rows=S.campaigns.map(c=>{const k=campCalc(c);return{code:c.code,name:c.name,rate:c.rate,pool:c.pool,views:k.views,earned:k.earned,paid:k.paid,remaining:k.remaining,submissions:k.subs.length}});
+ const r={app:'ARUS BOSS',type:'laporan-cuan',generatedAt:new Date().toISOString(),
+  totalEarned:totalCuan(),totalPaid:totalPaid(),totalViews:totalViews(),campaigns:rows,
+  submissions:S.submissions.map(s=>({campaign:(S.campaigns.find(c=>c.id===s.campaignId)||{}).code,platform:s.platform,url:s.url,views:s.views,status:s.status,earning:subEarning(s)})),
+  youtube:{handle:S.settings.ytHandle,videos:S.ytVideos,estimated:S.ytVideos.reduce((t,v)=>t+v.views,0)/1000*S.settings.rpm},
+  note:'Cuan kampanye dihitung dari views terverifikasi × rate, dibatasi pool. Pembayaran aktual mengikuti platform.'};
+ download('arus-boss-laporan.json',JSON.stringify(r,null,2));Sound.cash();toast('cash','Laporan diekspor','arus-boss-laporan.json')}
+function exportCSV(){
+ const head='campaign,platform,url,views,status,earning\n';
+ const body=S.submissions.map(s=>[(S.campaigns.find(c=>c.id===s.campaignId)||{}).code||'',s.platform,s.url,s.views,s.status,Math.round(subEarning(s))].join(',')).join('\n');
+ download('arus-boss-submissions.csv',head+body,'text/csv');toast('ok','CSV diekspor','')}
+
+/* ============================== RENDER: SHELL ============================== */
+function renderMenu(){
+ const v=curView;
+ $('#menu').innerHTML=MENUS.map(m=>{
+  let bdg='';
+  if(m.v==='konten'&&S.campaigns.length)bdg=`<span class="bdg hot">${S.campaigns.length}</span>`;
+  if(m.v==='studio'&&S.clips.length)bdg=`<span class="bdg">${S.clips.length}</span>`;
+  if(m.v==='board'){const n=S.tasks.filter(t=>t.status!=='selesai').length;if(n)bdg=`<span class="bdg">${n}</span>`}
+  return`<button class="mi ${v===m.v?'on':''}" data-act="nav" data-v="${m.v}">${ic(m.icon)} ${m.label} ${bdg}</button>`}).join('');
+ $('#bossStat').textContent=short(totalCuan())+' terkunci · '+S.clips.filter(c=>c.hasFile).length+' file';
+ $('#cKonten').classList.toggle('on',!!S.settings.bridgeUrl||S.campaigns.length>0);
+ $('#cYT').classList.toggle('on',!!S.settings.ytKey);
+ $('#cAI').classList.toggle('on',!!S.settings.openaiKey);
+}
+function renderRail(){
+ $('#railAgents').innerHTML=AGENTS.map(a=>`<div class="mini-a"><span class="ma-ic" style="background:${a.color}18;color:${a.color}">${ic(a.icon,'sm')}</span>
+  <span class="ma-n">${a.name}${a.status==='working'?' · '+a.prog+'%':''}</span>
+  <span class="ma-s" style="color:${a.status==='working'?'var(--warn)':a.status==='done'?'var(--lime)':'var(--tx3)'}">${a.status==='idle'?'siap':a.status==='working'?'kerja':'selesai'}</span></div>`).join('');
+ const w=AGENTS.filter(a=>a.status==='working').length;
+ $('#railStat').textContent=w?w+' kerja':AGENTS.length+' siap';
+}
+let curView='deck';
+function navTo(v){if(!MENUS.some(m=>m.v===v))v='deck';curView=v;location.hash='#/'+v;renderView();$('#side').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});Sound.tick()}
+function renderView(){
+ renderMenu();renderRail();
+ const host=$('#views');
+ const map=Object.assign({deck:vDeck,konten:vKonten,studio:vStudio,team:vTeam,board:vBoard,chat:vChat,cuan:vCuan,integrasi:vIntegrasi},window.EXTRA_VIEWS||{});
+ host.innerHTML=`<div class="view on" id="view-${curView}">${(map[curView]||vDeck)()}</div>`;
+ bindView();
+}
+
+/* ============================== VIEW: DECK ============================== */
+function vDeck(){
+ const cuan=totalCuan(),paid=totalPaid(),files=S.clips.filter(c=>c.hasFile).length;
+ const active=S.campaigns.filter(c=>campCalc(c).remaining>0);
+ const top=active.slice().sort((a,b)=>campCalc(b).remaining-campCalc(a).remaining).slice(0,4);
+ const camp=S.campaigns.find(c=>c.id===S.activeCampaign);
+ return`
+ <div class="notice gold reveal">${ic('i-crown')}<div><b>Mode BOSS aktif.</b> Satu file, semua menu. Ketik perintah di bar atas (contoh: <span class="mono">produksi 4 K01</span>) atau klik kartu perintah di bawah. Semua pemrosesan video terjadi nyata di perangkat Anda; data tersimpan lokal terenkripsi.</div></div>
+ <div class="kpis">
+  <div class="card kpi reveal" style="--kc:rgba(255,197,61,.16)"><div class="k-l">${ic('i-money','sm')} Cuan Terkunci</div><div class="k-v gold-txt num">${short(cuan)}</div><div class="k-s">dibayar ${short(paid)}</div></div>
+  <div class="card kpi reveal" style="--kc:rgba(0,229,199,.13)"><div class="k-l">${ic('i-k','sm')} Kampanye Aktif</div><div class="k-v num">${active.length}</div><div class="k-s">${S.campaigns.length} total terdaftar</div></div>
+  <div class="card kpi reveal" style="--kc:rgba(240,67,164,.13)"><div class="k-l">${ic('i-film','sm')} Klip Terender</div><div class="k-v num" style="color:var(--mag)">${files}</div><div class="k-s">${S.clips.length} klip disusun</div></div>
+  <div class="card kpi reveal" style="--kc:rgba(163,230,53,.13)"><div class="k-l">${ic('i-eye','sm')} Total Views</div><div class="k-v num" style="color:var(--lime)">${num(totalViews())}</div><div class="k-s">${S.submissions.length} submission</div></div>
+ </div>
+ <div class="card pad reveal" style="margin-bottom:14px">
+  <div class="sect-h"><h3>${ic('i-terminal')} Perintah Cepat BOSS</h3><span class="chip gold">klik = jalankan</span></div>
+  <div class="cmd-grid">
+   ${[['produksi 3','Tim AI produksi 3 klip nyata'],['deteksi','Deteksi highlight audio asli'],['render semua','Render semua klip jadi file'],['unduh semua','Unduh file + metadata'],['tarik kampanye','Tarik dari bridge Konten.com'],['cuan','Rekap cuan per kampanye'],['lapor','Ekspor laporan JSON'],['status','Ringkasan operasi'],['bantu','Semua perintah']].map(([c,d])=>
+    `<button class="cmd-card" data-act="quick" data-c="${c}"><code>${c}</code><small>${d}</small></button>`).join('')}
+  </div>
+ </div>
+ <div class="card pad reveal" style="margin-bottom:14px">
+  <div class="sect-h"><h3>${ic('i-k')} Kampanye Prioritas (pool tersisa terbesar)</h3><button class="btn sm" data-act="nav" data-v="konten">${ic('i-arrow','sm')} Semua kampanye</button></div>
+  ${top.length?top.map(c=>{const k=campCalc(c);return`<div style="padding:10px 0;border-bottom:1px dashed var(--line)">
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap">
+      <span class="chip gold mono">${c.code}</span><b style="font-size:13px;flex:1;min-width:120px">${esc(c.name)}</b>
+      <span class="chip mono">${money(c.rate)}/1k</span><span class="chip mono">min ${num(c.minViews)}</span>
+      <button class="btn xs pri" data-act="boss-produce" data-id="${c.id}">${ic('i-zap','sm')} Produksi 3</button>
+    </div>
+    <div class="pbar"><i style="width:${k.pct}%"></i></div>
+    <div class="tiny dim" style="margin-top:5px">Terkunci ${money(k.earned)} · sisa pool <b style="color:var(--gold)">${short(k.remaining)}</b> · ${k.subs.length} submission</div>
+   </div>`}).join(''):`<div class="empty">${ic('i-k')}<div>Belum ada kampanye. Klik untuk mulai.</div><button class="btn pri sm" style="margin-top:9px" data-act="open-camp">${ic('i-plus','sm')} Tambah Kampanye</button></div>`}
+ </div>
+ <div class="card pad reveal">
+  <div class="sect-h"><h3>${ic('i-clock')} Aktivitas</h3>${camp?`<span class="chip gold mono">aktif: ${camp.code}</span>`:''}</div>
+  ${S.activity.length?S.activity.slice(0,8).map(a=>`<div style="display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12px">
+    <span style="color:var(--gold)">${ic(a.icon,'sm')}</span><span class="muted" style="flex:1">${esc(a.text)}</span><span class="tiny dim mono">${rel(a.ts)}</span></div>`).join(''):'<div class="empty tiny">Belum ada aktivitas.</div>'}
+ </div>`;
+}
+
+/* ============================== VIEW: KONTEN ============================== */
+function vKonten(){
+ const camp=S.campaigns.find(c=>c.id===S.activeCampaign);
+ return`
+ <div class="notice reveal">${ic('i-warn')}<div><b>Cara kerja Konten.com.</b> Situs kliping membayar per 1.000 views dari pool kampanye. Browser <b>tidak bisa login & scraping otomatis</b> ke akun Anda — itu butuh server. Tiga jalur nyata tersedia: <b>(1)</b> Bridge API milik Anda (kode di menu Integrasi), <b>(2)</b> impor JSON/CSV hasil ekspor situs, <b>(3)</b> input manual / tempel brief. Semua perhitungan cuan di sini nyata berdasarkan data yang Anda masukkan.</div></div>
+ <div class="card pad reveal" style="margin-bottom:14px">
+  <div class="sect-h"><h3>${ic('i-link')} Konektor Konten.com</h3><span class="chip ${S.settings.bridgeUrl?'ok':''}">${S.settings.bridgeUrl?'bridge terpasang':'belum ada bridge'}</span></div>
+  <div class="frow3">
+   <div class="field"><label>URL Bridge Anda</label><input class="inp" id="kBridge" value="${esc(S.settings.bridgeUrl)}" placeholder="https://bridge.anda.com"></div>
+   <div class="field"><label>Token Bridge</label><input class="inp" id="kToken" type="password" value="${esc(S.settings.bridgeToken)}" placeholder="token rahasia"></div>
+   <div class="field"><label>&nbsp;</label><div style="display:flex;gap:7px"><button class="btn" data-act="save-bridge">Simpan</button><button class="btn pri" data-act="pull-camp">${ic('i-refresh','sm')} Tarik</button></div></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn sm" data-act="open-import">${ic('i-upload','sm')} Impor JSON / CSV / Brief</button>
+   <button class="btn sm pri" data-act="open-camp">${ic('i-plus','sm')} Kampanye Manual</button>
+   <button class="btn sm" data-act="nav" data-v="integrasi">${ic('i-server','sm')} Kode Bridge</button>
+  </div>
+ </div>
+ ${camp?`<div class="card pad reveal" style="margin-bottom:14px;border-color:var(--gold)">
+  <div class="sect-h"><h3>${ic('i-crown')} Kampanye Aktif: ${camp.code}</h3><span class="chip gold">${esc(camp.name)}</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn sm pri" data-act="boss-produce" data-id="${camp.id}">${ic('i-zap','sm')} Produksi 3 Klip</button>
+   <button class="btn sm" data-act="load-camp-src" data-id="${camp.id}">${ic('i-upload','sm')} Muat Sumber Kampanye</button>
+   <button class="btn sm" data-act="nav" data-v="studio">${ic('i-scissors','sm')} Buka Studio</button>
+  </div></div>`:''}
+ <div class="sect-h reveal"><h3 style="font-size:15px">${ic('i-k')} Daftar Kampanye</h3><span class="chip mono">${S.campaigns.length}</span></div>
+ ${S.campaigns.length?`<div class="camp-grid reveal">${S.campaigns.map(c=>{const k=campCalc(c);const late=c.deadline<Date.now();
+  return`<div class="card camp ${S.activeCampaign===c.id?'active':''}">
+   <div class="c-h"><span class="c-k">${esc(c.code.slice(0,3))}</span><div style="flex:1;min-width:0"><b>${esc(c.name)}</b><span class="c-code">${c.code}</span></div>
+    <button class="ibtn" data-act="del-camp" data-id="${c.id}" title="Hapus">${ic('i-trash','sm')}</button></div>
+   <div class="c-meta"><span class="chip gold mono">${money(c.rate)}/1k</span><span class="chip mono">pool ${short(c.pool)}</span><span class="chip mono">min ${num(c.minViews)}</span>
+    <span class="chip ${late?'warn':''} mono">${late?'lewat tenggat':Math.ceil((c.deadline-Date.now())/864e5)+' hari'}</span></div>
+   <div class="c-earn"><b class="gold-txt num">${money(k.earned)}</b><span class="tiny dim">/ ${short(c.pool)} pool</span></div>
+   <div class="pbar"><i style="width:${k.pct}%"></i></div>
+   <div class="tiny dim" style="margin-top:6px">${num(k.views)} views · ${k.subs.length} submit · sisa ${short(k.remaining)}${k.pend>0?' · pending '+short(k.pend):''}</div>
+   <div class="c-act">
+    <button class="btn xs ${S.activeCampaign===c.id?'pri':''}" data-act="use-camp" data-id="${c.id}">${S.activeCampaign===c.id?'aktif':'pakai'}</button>
+    <button class="btn xs pri" data-act="boss-produce" data-id="${c.id}">${ic('i-zap','sm')} Produksi</button>
+    <button class="btn xs" data-act="load-camp-src" data-id="${c.id}">${ic('i-upload','sm')} Sumber</button>
+    <button class="btn xs" data-act="add-sub" data-id="${c.id}">${ic('i-plus','sm')} Submit</button>
+   </div></div>`}).join('')}</div>`:`<div class="card empty reveal">${ic('i-k')}<div>Belum ada kampanye. Impor dari Konten.com atau tambah manual.</div>
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button class="btn sm pri" data-act="open-camp">${ic('i-plus','sm')} Manual</button><button class="btn sm" data-act="open-import">${ic('i-upload','sm')} Impor</button></div></div>`}
+ <div class="card pad reveal" style="margin-top:15px">
+  <div class="sect-h"><h3>${ic('i-money')} Submission & Cuan</h3><div style="display:flex;gap:7px"><button class="btn xs" data-act="export-csv">${ic('i-dl','sm')} CSV</button><button class="btn xs" data-act="open-import">${ic('i-upload','sm')} Impor Views</button></div></div>
+  ${S.submissions.length?`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Kampanye</th><th>Klip</th><th>Platform</th><th>Views</th><th>Status</th><th>Cuan</th><th></th></tr></thead><tbody>
+   ${S.submissions.slice().reverse().slice(0,30).map(s=>{const c=S.campaigns.find(x=>x.id===s.campaignId);
+    return`<tr><td><span class="chip gold mono">${c?c.code:'?'}</span></td>
+    <td style="max-width:130px"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.clipTitle)}</div>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener" class="tiny">link</a>`:''}</td>
+    <td class="mono">${esc(s.platform)}</td>
+    <td><input class="inp num" type="number" value="${s.views}" data-act="sub-views" data-id="${s.id}"></td>
+    <td><select class="inp" data-act="sub-status" data-id="${s.id}">${['draft','submitted','verified','paid'].map(x=>`<option value="${x}" ${s.status===x?'selected':''}>${x}</option>`).join('')}</select></td>
+    <td class="mono" style="color:var(--gold)">${money(subEarning(s))}</td>
+    <td><button class="ibtn" data-act="del-sub" data-id="${s.id}">${ic('i-x','sm')}</button></td></tr>`}).join('')}
+  </tbody></table></div><div class="tiny dim" style="margin-top:9px">Cuan dihitung hanya untuk status <b>verified</b> / <b>paid</b> dan views ≥ minimum kampanye, dibatasi pool.</div>`
+  :'<div class="empty tiny">Belum ada submission. Produksi klip lalu klik Submit pada kampanye.</div>'}
+ </div>`;
+}
+
+/* ============================== VIEW: STUDIO ============================== */
+function vStudio(){
+ const camp=S.campaigns.find(c=>c.id===S.activeCampaign);
+ return`
+ <div class="studio">
+  <div>
+   <div class="card pad reveal">
+    <div class="sect-h"><h3>${ic('i-scissors')} Studio Klip</h3><span class="chip real">render nyata → WebM</span></div>
+    ${!E.video?`<div class="drop" id="drop" style="margin-bottom:12px">${ic('i-upload')}<b>Muat video sumber</b><small>MP4 / WebM / MOV · diproses lokal, tidak diunggah ke mana pun</small><input type="file" id="file" accept="video/*" hidden></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px"><input class="inp" id="url" placeholder="URL video langsung (punya hak / CORS terbuka)"><button class="btn" data-act="load-url">Muat</button></div>`:''}
+    <div class="pv-wrap"><div class="pv-tag"><span class="chip mono">${E.ratio}</span><span class="chip mono">${E.video?E.video.videoWidth+'×'+E.video.videoHeight:'—'}</span>${camp?`<span class="chip gold mono">${camp.code}</span>`:''}</div>
+     <canvas id="pv" width="1080" height="608"></canvas>
+     ${!E.video?`<div class="pv-empty">${ic('i-film')}<b>Belum ada video</b><small>Muat sumber di atas atau dari kampanye</small></div>`:''}
+    </div>
+    <div class="transport">
+     <button class="playbtn" data-act="play">${ic('i-play')}</button>
+     <button class="btn sm" data-act="skip" data-d="-5">−5s</button><button class="btn sm" data-act="skip" data-d="5">+5s</button>
+     <span class="tc num" id="tc">0:00 / ${fmtT(E.dur)}</span>
+     <span class="chip mono" id="selInfo">IN ${fmtT(E.sel.in)} → OUT ${fmtT(E.sel.out)}</span>
+     <div style="flex:1"></div>
+     <button class="btn sm" data-act="detect" style="color:var(--lime);border-color:rgba(163,230,53,.4)">${ic('i-spark','sm')} Deteksi</button>
+     <button class="btn sm pri" data-act="make-clip">${ic('i-scissors','sm')} Buat Klip</button>
+    </div>
+    <div class="wv-wrap" id="wvWrap"><canvas id="wave"></canvas></div>
+    <div class="wv-leg"><span><i style="background:var(--teal)"></i>energi audio asli</span><span><i style="background:var(--lime)"></i>highlight</span><span><i style="background:rgba(255,197,61,.7)"></i>seleksi (seret tepi)</span><span><i style="background:var(--mag)"></i>playhead</span></div>
+   </div>
+   <div class="card pad reveal" style="margin-top:14px">
+    <div class="sect-h"><h3>${ic('i-film')} Klip (${S.clips.length})</h3><div style="display:flex;gap:6px"><button class="btn xs" data-act="render-all">${ic('i-zap','sm')} Render semua</button><button class="btn xs" data-act="dl-all">${ic('i-dl','sm')} Unduh semua</button></div></div>
+    <div class="clips">${S.clips.length?S.clips.slice().reverse().map(c=>{const cc=S.campaigns.find(x=>x.id===c.campaignId);const sc=c.score>=85?'#A3E635':c.score>=72?'#FFB224':'#FF6B5E';
+     return`<div class="clip"><div class="cl-t"><div class="cl-th">${ic('i-play','sm')}<span class="d">${fmtT(c.out-c.in)}</span></div><b>${esc(c.title)}</b><span class="score" style="color:${sc};background:${sc}18">${c.score}</span></div>
+      <div class="cl-m"><span class="chip mono">${c.ratio}</span><span class="chip mono">${fmtT(c.in)}–${fmtT(c.out)}</span>${cc?`<span class="chip gold mono">${cc.code}</span>`:''}${c.hasFile?'<span class="chip ok">file siap</span>':'<span class="chip">belum render</span>'}</div>
+      <div class="cl-a"><button class="btn xs" data-act="prev-clip" data-id="${c.id}">${ic('i-eye','sm')}</button>
+       <button class="btn xs pri" data-act="render-clip" data-id="${c.id}">${ic('i-zap','sm')} Render</button>
+       ${c.hasFile?`<button class="btn xs" data-act="dl-clip" data-id="${c.id}">${ic('i-dl','sm')} Unduh</button>`:''}
+       ${cc?`<button class="btn xs" data-act="clip-sub" data-id="${c.id}">${ic('i-money','sm')} Submit</button>`:''}
+       <button class="btn xs dgr" data-act="del-clip" data-id="${c.id}">${ic('i-x','sm')}</button></div></div>`}).join('')
+     :`<div class="empty">${ic('i-scissors')}<div>Belum ada klip. Deteksi highlight → Buat Klip, atau jalankan produksi.</div></div>`}</div>
+   </div>
+  </div>
+  <div class="card pad reveal">
+   <div class="sect-h"><h3>${ic('i-sliders')} Parameter</h3></div>
+   ${S.campaigns.length?`<div class="pm"><div class="pm-h"><span>Kampanye target</span></div><select class="inp" id="campSel"><option value="">— tanpa kampanye —</option>${S.campaigns.map(c=>`<option value="${c.id}" ${S.activeCampaign===c.id?'selected':''}>${c.code} · ${esc(c.name.slice(0,22))}</option>`).join('')}</select></div>`:''}
+   <div class="pm"><div class="pm-h"><span>Rasio</span></div><div class="seg" id="ratioSeg">${['9:16','1:1','16:9'].map(r=>`<button data-r="${r}" class="${E.ratio===r?'on':''}">${r}</button>`).join('')}</div></div>
+   <div class="pm"><div class="pm-h"><span>Grade</span></div><select class="inp" id="grade">${Object.keys(GRADES).map(g=>`<option value="${g}" ${E.grade===g?'selected':''}>${g[0].toUpperCase()+g.slice(1)}</option>`).join('')}</select></div>
+   <div class="pm"><div class="pm-h"><span>Kecerahan</span><span class="val" id="vB">${E.bright}%</span></div><input type="range" id="pB" min="60" max="150" value="${E.bright}"></div>
+   <div class="pm"><div class="pm-h"><span>Saturasi</span><span class="val" id="vS">${E.sat}%</span></div><input type="range" id="pS" min="0" max="200" value="${E.sat}"></div>
+   <div class="pm"><div class="pm-h"><span>Volume</span><span class="val" id="vV">${E.vol}%</span></div><input type="range" id="pV" min="0" max="150" value="${E.vol}"></div>
+   <div class="pm"><div class="pm-h"><span>Sensitivitas deteksi</span><span class="val" id="vSen">${Math.round(E.sens*100)}%</span></div><input type="range" id="pSen" min="10" max="95" value="${E.sens*100}"></div>
+   <div class="pm pm-row"><span class="small" style="font-weight:600">Subtitle burn-in</span><label class="tgl"><input type="checkbox" id="subOn" ${E.subOn?'checked':''}><span class="tr"></span></label></div>
+   <div class="pm"><textarea class="inp" id="subTxt" rows="2">${esc(E.sub)}</textarea></div>
+   <div class="pm"><button class="btn pri blk" data-act="render-sel">${ic('i-dl','sm')} Render Seleksi</button></div>
+   <div class="tiny dim">Output: WebM nyata (video+audio+grade+subtitle). MP4 & upload otomatis tersedia lewat backend di menu Integrasi.</div>
+  </div>
+ </div>`;
+}
+
+/* ============================== VIEW: TEAM ============================== */
+function vTeam(){
+ return`
+ <div class="card pad reveal" style="margin-bottom:14px">
+  <div class="sect-h"><h3>${ic('i-users')} Tim AI — Status Nyata</h3><span class="chip real">orkestrasi aktif</span></div>
+  <div class="agents" id="teamAgents">${teamAgentsHtml()}</div>
+ </div>
+ <div class="card pad reveal" style="margin-bottom:14px">
+  <div class="sect-h"><h3>${ic('i-zap')} Pipeline Produksi</h3><span class="chip mono">${pipeRun?'berjalan':'siap'}</span></div>
+  <p class="small muted" style="margin-bottom:12px">Lima agen bekerja berantai pada video Anda. Setiap langkah melakukan operasi nyata. Dengan kunci OpenAI, analisis memakai Whisper + GPT asli; tanpa itu, memakai energi audio asli di perangkat.</p>
+  <div class="psteps" id="psteps">${pipeHtml()}</div>
+  <div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">
+   <select class="inp" id="pipeN" style="width:auto"><option value="3">3 klip</option><option value="1">1 klip</option><option value="2">2 klip</option><option value="4">4 klip</option><option value="6">6 klip</option></select>
+   <select class="inp" id="pipeCamp" style="width:auto"><option value="">tanpa kampanye</option>${S.campaigns.map(c=>`<option value="${c.id}" ${S.activeCampaign===c.id?'selected':''}>${c.code}</option>`).join('')}</select>
+   <button class="btn pri" data-act="run-pipe" ${pipeRun?'disabled':''}>${ic('i-zap','sm')} Jalankan Tim</button>
+   <button class="btn dgr" data-act="stop-pipe" ${pipeRun?'':'disabled'}>${ic('i-x','sm')} Hentikan</button>
+  </div>
+ </div>
+ <div class="card pad reveal">
+  <div class="sect-h"><h3>${ic('i-terminal')} Instruksi Standar per Agen</h3><span class="chip gold">salin & pakai</span></div>
+  ${AGENTS.map(a=>`<div style="padding:11px 0;border-bottom:1px dashed var(--line)">
+   <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px"><span style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:${a.color}18;color:${a.color}">${ic(a.icon,'sm')}</span>
+    <b style="font-size:13px">${a.name}</b><span class="tiny dim">${a.role}</span>
+    <button class="btn xs" style="margin-left:auto" data-act="copy-instr" data-id="${a.id}">${ic('i-copy','sm')} Salin</button></div>
+   <div class="mono tiny" style="color:var(--tx2);white-space:pre-wrap;background:#04060f;border:1px solid var(--line);border-radius:8px;padding:9px 11px">${esc(INSTR[a.id])}</div>
+  </div>`).join('')}
+ </div>`;
+}
+const INSTR={
+ scout:'PERAN: Scout — pencari kampanye & sumber.\nTUGAS: Tarik daftar kampanye aktif dari Konten.com (bridge/ekspor), urutkan berdasarkan sisa pool × rate, ambil URL video sumber yang sah.\nBATASAN: Hanya konten milik sendiri / berlisensi. Hormati ToS platform.\nOUTPUT: JSON [{code,name,rate,pool,minViews,deadline,sourceUrl,platforms}].',
+ analyst:'PERAN: Analyst — deteksi momen.\nTUGAS: Transkrip audio (Whisper), pilih 6 segmen 30–60 detik dengan hook kuat di 3 detik pertama; beri skor 0–100 dan caption.\nFALLBACK: Tanpa API, gunakan puncak energi RMS audio.\nOUTPUT: JSON [{start,end,title,caption,score}].',
+ clipper:'PERAN: Clipper — penyusun klip.\nTUGAS: Potong tiap segmen ke rasio target (9:16 / 1:1 / 16:9), jaga kalimat utuh, tambahkan padding 1–2 detik.\nBATASAN: Jangan potong di tengah kata; hindari duplikasi segmen.\nOUTPUT: daftar klip {in,out,ratio,score,campaignId}.',
+ editor:'PERAN: Editor — render.\nTUGAS: Terapkan grade, normalisasi audio, burn-in subtitle, render tiap klip.\nBATASAN: Pertahankan CTA/teks penting di area aman rasio vertikal.\nOUTPUT: file video per klip + laporan ukuran & durasi.',
+ closer:'PERAN: Closer — submit & cuan.\nTUGAS: Buat submission per klip ke kampanye, isi URL tayang, perbarui views, verifikasi, hitung cuan (views/1000 × rate, batas pool).\nBATASAN: Patuhi minimum views & tenggat kampanye.\nOUTPUT: tabel submission + rekap cuan + laporan JSON.'
+};
+function teamAgentsHtml(){return AGENTS.map(a=>`<div class="agent ${a.status}" style="--ac:${a.color}">
+ <div class="a-t"><span class="a-av">${ic(a.icon,'sm')}</span><div><b>${a.name}</b><small>${a.role}</small></div><span class="a-st ${a.status}">${a.status==='idle'?'siap':a.status==='working'?'kerja':'selesai'}</span></div>
+ <div class="a-p"><i style="width:${a.prog}%"></i></div><div class="a-task">${esc(a.task||'Menunggu perintah BOSS')}</div></div>`).join('')}
+function renderTeamAgents(){const el=$('#teamAgents');if(el)el.innerHTML=teamAgentsHtml()}
+function pipeHtml(){return PSTEPS.map((s,i)=>{const a=agent(s.a);const st=pipeState.done.includes(i)?'done':pipeState.active===i?'active':'';
+ return`<div class="pstep ${st}" style="--pc:${a.color}"><span class="p-ic">${ic(a.icon)}</span><div class="p-i"><b>${s.t}</b><small>${s.d}</small>
+  ${pipeState.active===i?`<div class="p-p"><i style="width:${pipeState.prog}%"></i></div>`:''}</div>
+  <span class="p-st" style="color:${pipeState.done.includes(i)?'var(--lime)':pipeState.active===i?'var(--warn)':'var(--tx3)'}">${pipeState.done.includes(i)?'selesai':pipeState.active===i?'jalan':'tunggu'}</span></div>`}).join('')}
+function renderPipe(){const el=$('#psteps');if(el)el.innerHTML=pipeHtml();renderRail();renderTeamAgents()}
+
+/* ============================== VIEW: BOARD ============================== */
+function vBoard(){
+ return`<div class="card pad reveal" style="margin-bottom:14px">
+  <div class="sect-h"><h3>${ic('i-board')} Papan Tugas Tim</h3><button class="btn sm pri" data-act="open-task">${ic('i-plus','sm')} Tugas Baru</button></div>
+  <p class="small muted">Seret kartu antar kolom. Setiap perubahan tersimpan lokal & tercatat di konsol. Tugas bisa diikat ke kampanye.</p>
+ </div>
+ <div class="kb reveal" id="kb">${Object.keys(TST).map(st=>{const list=S.tasks.filter(t=>t.status===st).sort((a,b)=>a.order-b.order);
+  return`<div class="kcol" data-col="${st}" style="--kcc:${TST[st].c}"><div class="k-h"><b>${TST[st].l}</b><span class="n num">${list.length}</span>
+   <button class="ibtn" data-act="open-task" data-st="${st}">${ic('i-plus','sm')}</button></div>
+   ${list.map(t=>{const m=MEMBERS.find(x=>x.id===t.assignee)||MEMBERS[1];const c=S.campaigns.find(x=>x.id===t.campaignId);
+    return`<div class="kcard" data-id="${t.id}"><div class="kk-t">${esc(t.title)}</div>
+     <div class="kk-f"><span class="prio" style="color:${PRIO[t.prio]}">${ic('i-flag','sm')}${t.prio}</span>
+      <span style="margin-left:auto;color:${m.c}">${esc(m.name)}</span></div>
+     ${c?`<div style="margin-top:6px"><span class="chip gold mono">${c.code}</span></div>`:''}</div>`}).join('')||'<div class="tiny dim" style="padding:12px;text-align:center">kosong</div>'}
+  </div>`}).join('')}</div>`;
+}
+
+/* ============================== VIEW: CHAT ============================== */
+function vChat(){
+ return`<div class="card chat-card reveal">
+  <div class="chat-h">${ic('i-chat')}<b class="fd">Ruang Tim</b><span class="chip ok mono">${ic('i-lock','sm')} AES-256-GCM lokal</span>
+   <div style="flex:1"></div><span class="chip mono">${S.messages.length} pesan</span></div>
+  <div class="chat-msgs" id="msgs">${chatHtml()}</div>
+  <div class="composer">
+   <div class="comp-box"><textarea id="chatIn" rows="1" placeholder="Perintah untuk tim… (Enter kirim, /status /cuan /klip)"></textarea>
+    <button class="sendbtn" data-act="send-chat">${ic('i-send','sm')}</button></div>
+   <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+    ${['/status','/cuan','/klip','/kampanye'].map(c=>`<button class="btn xs" data-act="chat-cmd" data-c="${c}">${c}</button>`).join('')}
+    <span class="tiny dim" style="margin-left:auto">Pesan terenkripsi sebelum disimpan</span></div>
+  </div></div>`;
+}
+function chatHtml(){
+ if(!S.messages.length)return'<div class="empty" style="margin:auto">'+ic('i-chat')+'<div>Belum ada pesan. Kirim instruksi pertama Anda.</div></div>';
+ let h='',day='';
+ S.messages.slice(-80).forEach(m=>{
+  const d=new Date(m.ts).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+  if(d!==day){day=d;h+=`<div class="daysep">${d}</div>`}
+  const bot=m.uid==='bot';const mem=MEMBERS.find(x=>x.id===m.uid)||{name:'ARUS Bot',c:'#00E5C7'};
+  h+=`<div class="msg ${bot?'bot':''} ${m.uid==='boss'?'mine':''}"><span class="m-av" style="background:${bot?'linear-gradient(135deg,#00E5C7,#FFC53D)':mem.c}">${bot?'AI':esc(mem.name.slice(0,2).toUpperCase())}</span>
+   <div class="m-b"><div class="m-h"><b>${esc(mem.name)}</b><time>${new Date(m.ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</time></div>
+   <div class="m-t">${esc(m.text)}</div></div></div>`});
+ return h;
+}
+function botReplyLocal(txt){
+ let out='';const t=(txt||'').toLowerCase();
+ if(t.startsWith('/status')||t.includes('status'))out='Status: '+S.campaigns.length+' kampanye · '+S.clips.length+' klip ('+S.clips.filter(c=>c.hasFile).length+' terender) · '+S.submissions.length+' submission · sumber '+(S.sourceName||'belum ada')+'.';
+ else if(t.startsWith('/cuan')||t.includes('cuan'))out='Cuan terkunci '+money(totalCuan())+' (dibayar '+money(totalPaid())+'). Views total '+num(totalViews())+'. '+(S.campaigns.length?'Pool tersisa terbesar: '+S.campaigns.slice().sort((a,b)=>campCalc(b).remaining-campCalc(a).remaining)[0].code:'Belum ada kampanye.');
+ else if(t.startsWith('/klip'))out=S.clips.length?S.clips.slice(-5).map(c=>'• '+c.title+' ('+fmtT(c.out-c.in)+', skor '+c.score+(c.hasFile?', file siap':', belum render')+')').join('\n'):'Belum ada klip. Perintah: produksi 3';
+ else if(t.startsWith('/kampanye'))out=S.campaigns.length?S.campaigns.map(c=>{const k=campCalc(c);return'• '+c.code+' — '+money(c.rate)+'/1k · terkunci '+short(k.earned)+' · sisa '+short(k.remaining)}).join('\n'):'Belum ada kampanye. Perintah: kampanye K01 25000 10000000';
+ else out='Diterima, BOSS. Saya catat instruksi ini. Untuk aksi langsung gunakan perintah di bar atas: produksi, deteksi, render semua, submit, cuan.';
+ S.messages.push({id:uid(),uid:'bot',text:out,ts:Date.now()});save();
+ const box=$('#msgs');if(box){box.innerHTML=chatHtml();box.scrollTop=box.scrollHeight}
+ Sound.pop();
+}
+
+/* ============================== VIEW: CUAN ============================== */
+function vCuan(){
+ const total=totalCuan(),paid=totalPaid(),pend=S.campaigns.reduce((t,c)=>t+campCalc(c).pend,0);
+ const ytViews=S.ytVideos.reduce((t,v)=>t+v.views,0),ytEst=ytViews/1000*S.settings.rpm;
+ const max=Math.max(1,...S.campaigns.map(c=>campCalc(c).earned));
+ return`
+ <div class="kpis">
+  <div class="card kpi reveal" style="--kc:rgba(255,197,61,.16)"><div class="k-l">Total Terkunci</div><div class="k-v gold-txt num">${short(total)}</div><div class="k-s">verified + paid</div></div>
+  <div class="card kpi reveal" style="--kc:rgba(52,211,153,.14)"><div class="k-l">Sudah Dibayar</div><div class="k-v num" style="color:var(--ok)">${short(paid)}</div><div class="k-s">status paid</div></div>
+  <div class="card kpi reveal" style="--kc:rgba(255,178,36,.14)"><div class="k-l">Menunggu Verifikasi</div><div class="k-v num" style="color:var(--warn)">${short(pend)}</div><div class="k-s">status submitted</div></div>
+  <div class="card kpi reveal" style="--kc:rgba(0,229,199,.13)"><div class="k-l">Estimasi YouTube</div><div class="k-v num" style="color:var(--teal)">${S.ytVideos.length?short(ytEst):'—'}</div><div class="k-s">${num(ytViews)} views asli</div></div>
+ </div>
+ <div class="card pad reveal" style="margin-bottom:14px">
+  <div class="sect-h"><h3>${ic('i-chart')} Cuan per Kampanye</h3><button class="btn sm" data-act="export-report">${ic('i-dl','sm')} Laporan JSON</button></div>
+  ${S.campaigns.length?S.campaigns.map(c=>{const k=campCalc(c);
+   return`<div style="display:grid;grid-template-columns:74px 1fr 96px;gap:11px;align-items:center;margin-bottom:11px;font-size:12px">
+    <span class="chip gold mono">${c.code}</span>
+    <div class="pbar"><i style="width:${k.earned/max*100}%"></i></div>
+    <b class="num" style="text-align:right;color:var(--gold)">${short(k.earned)}</b></div>`}).join(''):'<div class="empty tiny">Belum ada kampanye.</div>'}
+ </div>
+ <div class="card pad reveal" style="margin-bottom:14px">
+  <div class="sect-h"><h3>${ic('i-yt')} Statistik YouTube Asli</h3><button class="btn sm" data-act="yt-pull">${ic('i-refresh','sm')} Tarik ulang</button></div>
+  ${S.ytVideos.length?`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Video</th><th>Views</th><th>Likes</th><th>Estimasi</th></tr></thead><tbody>
+   ${S.ytVideos.slice(0,12).map(v=>`<tr><td style="max-width:230px"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(v.title)}</div></td>
+    <td class="mono">${num(v.views)}</td><td class="mono">${num(v.likes)}</td><td class="mono" style="color:var(--gold)">${money(v.views/1000*S.settings.rpm)}</td></tr>`).join('')}
+  </tbody></table></div>`:'<div class="empty tiny">Isi API key & handle di Integrasi lalu tarik data.</div>'}
+ </div>
+ <div class="notice reveal">${ic('i-info')}<div>Angka kampanye = views terverifikasi × rate, dibatasi pool. Angka YouTube = estimasi RPM. <b>Pembayaran aktual</b> mengikuti kebijakan Konten.com / AdSense / klien dan butuh akun serta backend Anda sendiri.</div></div>`;
+}
+
+/* ============================== VIEW: INTEGRASI ============================== */
+const BRIDGE_CODE=`// ARUS × KONTEN.COM — Bridge pribadi (Node 20+)
+// Deploy di Railway/Render/VPS. Hanya untuk AKUN ANDA SENDIRI.
+// npm i express cors node-fetch dotenv
+// Opsional (bila situs tak punya API resmi): playwright untuk sesi login Anda.
+// PATUHI ToS situs. Bila dilarang otomatis, gunakan ekspor manual/CSV.
+require('dotenv').config();
+const express=require('express'),cors=require('cors');
+const app=express();app.use(cors());app.use(express.json());
+
+const TOKEN=process.env.BRIDGE_TOKEN;      // token yang Anda isi di aplikasi
+const auth=(req,res,next)=>req.headers.authorization==='Bearer '+TOKEN?next():res.status(401).json({error:'unauthorized'});
+
+// --- Jalur A: API resmi (bila Konten.com menyediakan) ---
+async function viaOfficialAPI(){
+  const r=await fetch('https://api.konten.com/v1/campaigns',{
+    headers:{Authorization:'Bearer '+process.env.KONTEN_API_KEY}});
+  if(!r.ok) throw new Error('official API '+r.status);
+  const j=await r.json();
+  return j.map(c=>({code:c.code,name:c.name,rate:c.rate_per_1000,pool:c.budget_pool,
+    minViews:c.min_views,deadline:c.deadline,sourceUrl:c.source_video_url,
+    platforms:c.allowed_platforms,requirements:c.rules}));
+}
+
+// --- Jalur B: sesi akun Anda sendiri (Playwright) ---
+async function viaSession(){
+  const { chromium }=require('playwright');
+  const b=await chromium.launch({headless:true});
+  const ctx=await b.newContext({storageState:'./session.json'}); // hasil login manual sekali
+  const p=await ctx.newPage();
+  await p.goto('https://konten.com/dashboard/campaigns',{waitUntil:'networkidle'});
+  const rows=await p.$$eval('[data-campaign]',els=>els.map(e=>({
+    code:e.dataset.campaign,
+    name:e.querySelector('.title')?.textContent?.trim(),
+    rate:Number(e.querySelector('.rate')?.textContent.replace(/\\D/g,'')),
+    pool:Number(e.querySelector('.pool')?.textContent.replace(/\\D/g,'')),
+    minViews:Number(e.querySelector('.min-views')?.textContent.replace(/\\D/g,''))||1000,
+    sourceUrl:e.querySelector('a.source')?.href,
+    deadline:e.querySelector('.deadline')?.textContent
+  })));
+  await b.close();return rows;
+}
+
+app.get('/campaigns',auth,async(req,res)=>{
+  try{
+    let list;
+    try{ list=await viaOfficialAPI(); }
+    catch{ list=await viaSession(); }
+    res.json({campaigns:list,fetchedAt:new Date().toISOString()});
+  }catch(e){ res.status(502).json({error:e.message}); }
+});
+
+// Kinerja klip Anda (untuk impor views otomatis)
+app.get('/performance',auth,async(req,res)=>{
+  // tarik dari dashboard akun Anda, atau dari YouTube/TikTok API resmi
+  res.json({submissions:[]});
+});
+
+// Terima laporan dari aplikasi (sinkron dua arah)
+app.post('/sync',auth,(req,res)=>{
+  // simpan req.body.submissions ke DB Anda
+  res.json({ok:true,received:req.body.submissions?.length||0});
+});
+
+app.listen(3000,()=>console.log('Bridge Konten.com :3000'));
+// .env: BRIDGE_TOKEN, KONTEN_API_KEY
+// Login sekali: npx playwright codegen https://konten.com --save-storage=session.json`;
+const PRODUCE_CODE=`// ARUS — Pipeline produksi + upload otomatis (server)
+// npm i express googleapis openai fluent-ffmpeg bullmq ioredis
+// Butuh: ffmpeg + yt-dlp terpasang. Hanya konten milik Anda / berlisensi.
+const {Queue,Worker}=require('bullmq'),IORedis=require('ioredis');
+const OpenAI=require('openai'),ffmpeg=require('fluent-ffmpeg');
+const {google}=require('googleapis'),fs=require('fs'),{execFile}=require('child_process');
+const conn=new IORedis(process.env.REDIS_URL);
+const ai=new OpenAI({apiKey:process.env.OPENAI_KEY});
+const q=new Queue('arus',({connection:conn}));
+
+new Worker('arus',async job=>{
+  const {sourceUrl,ratio='9:16',clips=3,campaignCode}=job.data;
+  const dir='./tmp/'+job.id; fs.mkdirSync(dir,{recursive:true});
+
+  await job.updateProgress(10);                    // SCOUT
+  await new Promise((ok,err)=>execFile('yt-dlp',['-f','mp4','-o',dir+'/src.mp4',sourceUrl],e=>e?err(e):ok()));
+
+  await job.updateProgress(30);                    // ANALYST
+  const tr=await ai.audio.transcriptions.create({file:fs.createReadStream(dir+'/src.mp4'),
+    model:'whisper-1',response_format:'verbose_json'});
+  const g=await ai.chat.completions.create({model:'gpt-4o-mini',messages:[{role:'user',
+    content:'Pilih '+clips+' segmen 30-60s, JSON [{start,end,title,caption,score}]: '
+      +JSON.stringify(tr.segments).slice(0,12000)}]});
+  const segs=JSON.parse(g.choices[0].message.content.match(/\\[[\\s\\S]*\\]/)[0]);
+
+  await job.updateProgress(60);                    // CLIPPER + EDITOR
+  for(let i=0;i<segs.length;i++){const s=segs[i];
+    await new Promise((ok,err)=>ffmpeg(dir+'/src.mp4').setStartTime(s.start).setDuration(s.end-s.start)
+      .videoFilters(ratio==='9:16'?'crop=ih*9/16:ih,scale=1080:1920':'scale=1080:-2')
+      .audioFilters('loudnorm=I=-14:TP=-1.5')
+      .output(dir+'/clip'+i+'.mp4').on('end',ok).on('error',err).run());}
+
+  await job.updateProgress(85);                    // CLOSER: upload resmi
+  const oauth=new google.auth.OAuth2(process.env.G_ID,process.env.G_SECRET,process.env.G_REDIRECT);
+  // oauth.setCredentials(tokensAkunAndaDariDB);
+  const yt=google.youtube({version:'v3',auth:oauth});
+  // for(const s of segs) await yt.videos.insert({part:'snippet,status',
+  //   requestBody:{snippet:{title:s.title,description:s.caption+' #'+campaignCode},
+  //     status:{privacyStatus:'public'}},media:{body:fs.createReadStream(dir+'/clip0.mp4')}});
+
+  await job.updateProgress(100);
+  return {clips:segs.length,campaignCode,dir};
+},{connection:conn});
+
+// POST /produce {sourceUrl,ratio,clips,campaignCode} -> {jobId}
+// GET  /job/:id -> {state,progress}`;
+function vIntegrasi(){
+ return`
+ <div class="card pad reveal" style="margin-bottom:14px">
+  <div class="sect-h"><h3>${ic('i-key')} Kunci & Koneksi</h3><span class="chip ok">${ic('i-lock','sm')} disimpan lokal</span></div>
+  <div class="frow">
+   <div class="field"><label>YouTube Data API Key</label><input class="inp" id="sYT" type="password" value="${esc(S.settings.ytKey)}" placeholder="AIza…"></div>
+   <div class="field"><label>Handle channel</label><input class="inp" id="sHandle" value="${esc(S.settings.ytHandle)}" placeholder="@channelAnda"></div>
+  </div>
+  <div class="frow">
+   <div class="field"><label>OpenAI API Key (Whisper + GPT)</label><input class="inp" id="sAI" type="password" value="${esc(S.settings.openaiKey)}" placeholder="sk-…"></div>
+   <div class="field"><label>RPM YouTube (Rp/1000 views)</label><input class="inp" id="sRPM" type="number" value="${S.settings.rpm}"></div>
+  </div>
+  <div class="frow">
+   <div class="field"><label>Bridge Konten.com URL</label><input class="inp" id="sBridge" value="${esc(S.settings.bridgeUrl)}" placeholder="https://bridge.anda.com"></div>
+   <div class="field"><label>Bridge Token</label><input class="inp" id="sToken" type="password" value="${esc(S.settings.bridgeToken)}" placeholder="token"></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="save-settings">${ic('i-check','sm')} Simpan</button>
+   <button class="btn" data-act="yt-pull">${ic('i-yt','sm')} Tarik YouTube</button>
+   <button class="btn" data-act="pull-camp">${ic('i-refresh','sm')} Tarik Kampanye</button>
+   <button class="btn dgr" data-act="reset">${ic('i-trash','sm')} Reset Data</button></div>
+ </div>
+ <div class="be-grid reveal">
+  <div class="card be-card"><div class="b-ic" style="background:rgba(255,197,61,.14);color:var(--gold)">${ic('i-k','lg')}</div><b>Bridge Konten.com</b><p>Tarik kampanye & performa dari akun Anda sendiri. Jalur API resmi bila ada, atau sesi login Anda. Hormati ToS situs.</p></div>
+  <div class="card be-card"><div class="b-ic" style="background:rgba(0,229,199,.14);color:var(--teal)">${ic('i-film','lg')}</div><b>Pipeline Server</b><p>ffmpeg + Whisper + GPT + upload resmi. Menghasilkan MP4 dan mengunggah otomatis ke channel Anda.</p></div>
+ </div>
+ <div class="card pad reveal">
+  <div class="tabs"><button class="tab on" data-act="code-tab" data-t="bridge">Bridge Konten.com</button><button class="tab" data-act="code-tab" data-t="produce">Pipeline Produksi</button></div>
+  <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="btn xs" data-act="copy-code">${ic('i-copy','sm')} Salin kode</button></div>
+  <div class="codeblock" id="code">${hlCode(BRIDGE_CODE)}</div>
+  <div class="notice" style="margin-top:13px">${ic('i-shield')}<div><b>Kepatuhan.</b> Gunakan hanya untuk konten milik Anda atau yang Anda punya hak/lisensinya. Mengunduh karya orang lain dapat melanggar hak cipta & ToS. Bila Konten.com melarang otomatisasi, pakai ekspor manual lalu impor di aplikasi ini.</div></div>
+ </div>`;
+}
+let codeTab='bridge';
+function hlCode(t){let h=esc(t);h=h.replace(/(\/\/[^\n]*)/g,'<span class="cmt">$1</span>');
+ h=h.replace(/\b(require|const|let|await|async|new|return|for|if|function|app|try|catch)\b/g,'<span class="kw">$1</span>');return h}
+
+/* ============================== MODALS ============================== */
+function modal(o){
+ $('#modal').innerHTML=`<div class="scrim"><div class="modal ${o.wide?'wide':''}"><div class="mo-h"><span style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:rgba(255,197,61,.14);color:var(--gold)">${ic(o.icon||'i-crown')}</span><h3>${esc(o.title)}</h3><button class="ibtn" data-act="close-modal">${ic('i-x')}</button></div><div class="mo-b">${o.body}</div>${o.footer?`<div class="mo-f">${o.footer}</div>`:''}</div></div>`;
+ $('.scrim').addEventListener('pointerdown',e=>{if(e.target.classList.contains('scrim'))closeModal()});
+ const f=$('.modal input,.modal textarea,.modal select');if(f)setTimeout(()=>f.focus(),60);
+}
+function closeModal(){$('#modal').innerHTML=''}
+function openCamp(){
+ modal({title:'Kampanye Konten.com',icon:'i-k',body:`
+  <div class="frow"><div class="field"><label>Kode *</label><input class="inp" id="cCode" placeholder="K01"></div>
+  <div class="field"><label>Nama kampanye</label><input class="inp" id="cName" placeholder="Kliping Podcast X"></div></div>
+  <div class="frow3"><div class="field"><label>Rate Rp/1000 views *</label><input class="inp" id="cRate" type="number" value="25000"></div>
+  <div class="field"><label>Pool (Rp) *</label><input class="inp" id="cPool" type="number" value="10000000"></div>
+  <div class="field"><label>Min views</label><input class="inp" id="cMin" type="number" value="1000"></div></div>
+  <div class="frow"><div class="field"><label>Tenggat</label><input class="inp" id="cDue" type="date" value="${dateV(Date.now()+7*864e5)}"></div>
+  <div class="field"><label>Platform (koma)</label><input class="inp" id="cPlat" value="TikTok, Reels, Shorts"></div></div>
+  <div class="field"><label>URL video sumber (yang Anda punya haknya)</label><input class="inp" id="cSrc" placeholder="https://…/sumber.mp4"></div>
+  <div class="field"><label>Aturan kampanye</label><textarea class="inp" id="cReq" rows="2" placeholder="wajib hashtag, watermark, durasi…"></textarea></div>`,
+  footer:`<button class="btn" data-act="close-modal">Batal</button><button class="btn pri" data-act="save-camp">${ic('i-check','sm')} Simpan Kampanye</button>`});
+}
+function openImport(){
+ modal({title:'Impor Data Konten.com',icon:'i-upload',wide:true,body:`
+  <div class="tabs"><button class="tab on" data-act="imp-tab" data-t="brief">Tempel Brief</button><button class="tab" data-act="imp-tab" data-t="json">JSON Kampanye</button><button class="tab" data-act="imp-tab" data-t="csv">CSV Views</button></div>
+  <div id="impHelp" class="tiny dim" style="margin-bottom:9px">Tempel teks brief kampanye dari Konten.com — aplikasi akan membaca rate, pool, min views, tenggat, platform, dan URL sumber secara otomatis.</div>
+  <textarea class="inp" id="impTxt" rows="9" placeholder="Tempel di sini…"></textarea>
+  <div style="display:flex;gap:8px;margin-top:10px;align-items:center"><input type="file" id="impFile" accept=".json,.csv,.txt" class="tiny"><span class="tiny dim">atau pilih file</span></div>`,
+  footer:`<button class="btn" data-act="close-modal">Batal</button><button class="btn pri" data-act="do-import">${ic('i-check','sm')} Proses Impor</button>`});
+}
+let impTab='brief';
+function openTask(st){
+ modal({title:'Tugas Baru',icon:'i-board',body:`
+  <div class="field"><label>Judul *</label><input class="inp" id="tTitle" placeholder="Potong 5 klip kampanye K01"></div>
+  <div class="frow"><div class="field"><label>Penugasan</label><select class="inp" id="tAsg">${MEMBERS.map(m=>`<option value="${m.id}">${m.name}</option>`).join('')}</select></div>
+  <div class="field"><label>Prioritas</label><select class="inp" id="tPrio">${Object.keys(PRIO).map(p=>`<option value="${p}" ${p==='sedang'?'selected':''}>${p}</option>`).join('')}</select></div></div>
+  <div class="frow"><div class="field"><label>Status</label><select class="inp" id="tSt">${Object.keys(TST).map(s=>`<option value="${s}" ${s===(st||'backlog')?'selected':''}>${TST[s].l}</option>`).join('')}</select></div>
+  <div class="field"><label>Kampanye</label><select class="inp" id="tCamp"><option value="">—</option>${S.campaigns.map(c=>`<option value="${c.id}" ${S.activeCampaign===c.id?'selected':''}>${c.code}</option>`).join('')}</select></div></div>`,
+  footer:`<button class="btn" data-act="close-modal">Batal</button><button class="btn pri" data-act="save-task">${ic('i-check','sm')} Tambah</button>`});
+}
+function confirmReset(){
+ modal({title:'Reset semua data?',icon:'i-warn',body:'<p class="muted small">Semua kampanye, submission, klip, tugas, dan chat akan dihapus dari perangkat ini. File video tersimpan juga dihapus. Tindakan ini tidak bisa dibatalkan.</p>',
+  footer:`<button class="btn" data-act="close-modal">Batal</button><button class="btn dgr" data-act="do-reset">${ic('i-trash','sm')} Reset Sekarang</button>`});
+}
+
+/* ============================== BIND VIEW ============================== */
+function bindView(){
+ if(curView==='studio'){
+  E.canvas=$('#pv');E.ctx=E.canvas?E.canvas.getContext('2d'):null;
+  setTimeout(sizeWave,40);bindWave();
+  const dz=$('#drop'),fi=$('#file');
+  if(dz&&fi){dz.onclick=()=>fi.click();
+   dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};
+   dz.ondragleave=()=>dz.classList.remove('over');
+   dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');const f=e.dataTransfer.files[0];if(f)loadVideo(f,f.name)};
+   fi.onchange=e=>{const f=e.target.files[0];if(f)loadVideo(f,f.name);e.target.value=''}}
+  $$('#ratioSeg button').forEach(b=>b.onclick=()=>{E.ratio=b.dataset.r;$$('#ratioSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawFrame();Sound.tick()});
+  const g=$('#grade');if(g)g.onchange=e=>{E.grade=e.target.value;drawFrame()};
+  const bind=(id,fn)=>{const el=$(id);if(el)el.oninput=e=>fn(e.target)};
+  bind('#pB',t=>{E.bright=+t.value;$('#vB').textContent=t.value+'%';drawFrame()});
+  bind('#pS',t=>{E.sat=+t.value;$('#vS').textContent=t.value+'%';drawFrame()});
+  bind('#pV',t=>{E.vol=+t.value;$('#vV').textContent=t.value+'%';if(E.gain)E.gain.gain.value=E.vol/100});
+  bind('#pSen',t=>{E.sens=+t.value/100;$('#vSen').textContent=t.value+'%'});
+  const so=$('#subOn');if(so)so.onchange=e=>{E.subOn=e.target.checked;drawFrame()};
+  const stx=$('#subTxt');if(stx)stx.oninput=e=>{E.sub=e.target.value;drawFrame()};
+  const cs=$('#campSel');if(cs)cs.onchange=e=>{S.activeCampaign=e.target.value||null;save();renderMenu();toast('info','Kampanye target diubah','')};
+  if(E.video)startLoop();
+ }
+ if(curView==='board')bindKanban();
+ if(curView==='chat'){
+  const box=$('#msgs');if(box)box.scrollTop=box.scrollHeight;
+  const inp=$('#chatIn');
+  if(inp){inp.oninput=()=>{inp.style.height='auto';inp.style.height=Math.min(100,inp.scrollHeight)+'px'};
+   inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}}}
+ }
+ if(curView==='integrasi'){const c=$('#code');if(c)c.innerHTML=hlCode(codeTab==='bridge'?BRIDGE_CODE:PRODUCE_CODE)}
+}
+function bindWave(){
+ const cv=$('#wave');if(!cv)return;let mode=null,off=0;
+ const tAt=e=>{const r=cv.getBoundingClientRect();return clamp((e.clientX-r.left)/r.width*E.dur,0,E.dur)};
+ const hit=e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,x=t=>E.dur?t/E.dur*r.width:0;
+  if(Math.abs(px-x(E.sel.in))<9)return'in';if(Math.abs(px-x(E.sel.out))<9)return'out';
+  const t=tAt(e);for(const m of E.highlights)if(Math.abs(px-x(m.t))<10&&e.clientY-r.top<24)return{mark:m};
+  if(E.video&&Math.abs(px-x(E.video.currentTime))<7)return'ph';
+  if(t>E.sel.in&&t<E.sel.out)return'move';return'seek'};
+ cv.onpointerdown=e=>{if(!E.video)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const h=hit(e);
+  if(h&&h.mark){E.sel={in:clamp(h.mark.t-h.mark.len/2,0,E.dur),out:clamp(h.mark.t+h.mark.len/2,0,E.dur)};E.video.currentTime=E.sel.in;mode=null;Sound.tick();drawWave();return}
+  mode=h;const t=tAt(e);if(mode==='move')off=t-E.sel.in;if(mode==='seek'){E.video.currentTime=t;mode='ph'}drawWave()};
+ cv.onpointermove=e=>{if(!E.video)return;if(!mode){const h=hit(e);cv.style.cursor=(h==='in'||h==='out')?'ew-resize':h==='ph'?'grab':(h&&h.mark)?'pointer':h==='move'?'move':'crosshair';return}
+  const t=tAt(e);
+  if(mode==='in')E.sel.in=clamp(t,0,E.sel.out-2);
+  else if(mode==='out')E.sel.out=clamp(t,E.sel.in+2,E.dur);
+  else if(mode==='ph')E.video.currentTime=t;
+  else if(mode==='move'){const l=E.sel.out-E.sel.in;E.sel.in=clamp(t-off,0,E.dur-l);E.sel.out=E.sel.in+l}
+  drawWave()};
+ cv.onpointerup=cv.onpointercancel=()=>{mode=null};
+}
+function bindKanban(){
+ const kb=$('#kb');if(!kb)return;
+ kb.addEventListener('pointerdown',e=>{
+  const card=e.target.closest('.kcard');if(!card||e.target.closest('button'))return;
+  const id=card.dataset.id,sx=e.clientX,sy=e.clientY,rect=card.getBoundingClientRect();
+  let ghost=null,over=null,moved=false;
+  const mv=ev=>{
+   if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<7)return;
+   if(!moved){moved=true;card.classList.add('dragging');ghost=document.createElement('div');ghost.className='kghost';
+    ghost.style.width=rect.width+'px';ghost.innerHTML=card.outerHTML;document.body.appendChild(ghost);
+    try{card.setPointerCapture(e.pointerId)}catch(_){}}
+   ghost.style.left=(ev.clientX-rect.width/2)+'px';ghost.style.top=(ev.clientY-20)+'px';
+   const el=document.elementFromPoint(ev.clientX,ev.clientY),col=el&&el.closest('.kcol');
+   if(over&&over!==col)over.classList.remove('over');over=col;if(col)col.classList.add('over');
+  };
+  const up=ev=>{
+   card.removeEventListener('pointermove',mv);card.removeEventListener('pointerup',up);card.removeEventListener('pointercancel',up);
+   if(ghost)ghost.remove();if(over)over.classList.remove('over');card.classList.remove('dragging');
+   if(!moved){const t=S.tasks.find(x=>x.id===id);if(t)toast('info',t.title,'Status: '+TST[t.status].l+' · '+t.prio);return}
+   const el=document.elementFromPoint(ev.clientX,ev.clientY),col=el&&el.closest('.kcol');if(!col)return;
+   const st=col.dataset.col,t=S.tasks.find(x=>x.id===id);if(!t)return;
+   const cards=$$('.kcard',col).filter(c=>c.dataset.id!==id);let idx=cards.length;
+   for(let i=0;i<cards.length;i++){const r=cards[i].getBoundingClientRect();if(ev.clientY<r.top+r.height/2){idx=i;break}}
+   const old=t.status;const list=S.tasks.filter(x=>x.status===st&&x.id!==id).sort((a,b)=>a.order-b.order);
+   list.splice(idx,0,t);list.forEach((x,i)=>{x.status=st;x.order=i});
+   S.tasks.filter(x=>x.status===old&&x.id!==id).sort((a,b)=>a.order-b.order).forEach((x,i)=>x.order=i);
+   save();Sound.tick();if(old!==st){clog('BOSS','Tugas "'+t.title.slice(0,28)+'" → '+TST[st].l,'success');act('i-board','Tugas dipindahkan ke '+TST[st].l)}
+   renderView();
+  };
+  card.addEventListener('pointermove',mv);card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+ });
+}
+function sendChat(){
+ const inp=$('#chatIn');if(!inp)return;const t=inp.value.trim();if(!t)return;
+ S.messages.push({id:uid(),uid:'boss',text:t,ts:Date.now()});save();
+ inp.value='';inp.style.height='auto';
+ const box=$('#msgs');if(box){box.innerHTML=chatHtml();box.scrollTop=box.scrollHeight}
+ Sound.pop();setTimeout(()=>botReply(t),650);
+}
+
+/* ============================== ACTIONS ============================== */
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;
+ const a=el.dataset.act,id=el.dataset.id;
+ switch(a){
+  case'nav':navTo(el.dataset.v);break;
+  case'side':$('#side').classList.toggle('open');break;
+  case'sound':soundOn=!soundOn;$('#sndBtn').classList.toggle('on',soundOn);$('#sndBtn').innerHTML=ic(soundOn?'i-sound':'i-mute');if(soundOn)Sound.ok();break;
+  case'close-modal':closeModal();break;
+  case'quick':runCmd(el.dataset.c);break;
+  case'open-camp':openCamp();break;
+  case'open-import':openImport();break;
+  case'open-task':openTask(el.dataset.st);break;
+  case'reset':confirmReset();break;
+  case'do-reset':{closeModal();for(const c of S.clips)await IDB.del('blob','clip:'+c.id);await IDB.del('blob','source');
+   S={settings:S.settings,campaigns:[],submissions:[],clips:[],tasks:[],messages:[],activity:[],ytVideos:[],activeCampaign:null,sourceName:'',duration:0};
+   if(E.url)URL.revokeObjectURL(E.url);E.video=null;E.blob=null;E.wave=[];E.highlights=[];E.dur=0;
+   save();renderView();clog('BOSS','Semua data direset.','warn');toast('info','Data direset','');break}
+  case'save-camp':{
+   const code=$('#cCode').value.trim().toUpperCase();
+   if(!code){$('#cCode').style.borderColor='var(--danger)';toast('warn','Kode wajib','');return}
+   if(S.campaigns.some(c=>c.code===code)){toast('warn','Kode sudah ada',code);return}
+   const c={id:uid(),code,name:$('#cName').value.trim()||'Kampanye '+code,rate:+$('#cRate').value||20000,
+    pool:+$('#cPool').value||5000000,minViews:+$('#cMin').value||1000,
+    deadline:new Date($('#cDue').value+'T12:00:00').getTime(),
+    platforms:$('#cPlat').value.split(',').map(s=>s.trim()).filter(Boolean),
+    sourceUrl:$('#cSrc').value.trim(),req:$('#cReq').value.trim(),status:'aktif',ts:Date.now()};
+   S.campaigns.push(c);S.activeCampaign=c.id;save();closeModal();renderView();Sound.cash();
+   act('i-k','Kampanye '+code+' ditambahkan');clog('BOSS','Kampanye '+code+' · '+money(c.rate)+'/1k · pool '+short(c.pool),'success');
+   toast('cash','Kampanye siap',code);break}
+  case'use-camp':S.activeCampaign=id;save();renderView();Sound.tick();toast('ok','Kampanye aktif',(S.campaigns.find(c=>c.id===id)||{}).code);break;
+  case'del-camp':{const c=S.campaigns.find(x=>x.id===id);S.campaigns=S.campaigns.filter(x=>x.id!==id);
+   S.submissions=S.submissions.filter(s=>s.campaignId!==id);if(S.activeCampaign===id)S.activeCampaign=null;
+   save();renderView();toast('info','Kampanye dihapus',c?c.code:'');break}
+  case'boss-produce':{S.activeCampaign=id;save();await runPipeline(3,id);break}
+  case'add-sub':{const c=S.campaigns.find(x=>x.id===id);if(!c)break;
+   const last=S.clips.filter(x=>x.campaignId===id).slice(-1)[0];
+   addSubmission(id,last,(c.platforms||['TikTok'])[0]);save();renderView();Sound.pop();
+   toast('ok','Submission dibuat','Isi views & URL lalu set verified.');break}
+  case'clip-sub':{const c=S.clips.find(x=>x.id===id);if(!c||!c.campaignId)break;
+   const camp=S.campaigns.find(x=>x.id===c.campaignId);
+   addSubmission(c.campaignId,c,(camp.platforms||['TikTok'])[0]);save();renderView();Sound.cash();
+   toast('cash','Klip disubmit',c.title+' → '+camp.code);break}
+  case'del-sub':S.submissions=S.submissions.filter(s=>s.id!==id);save();renderView();break;
+  case'save-bridge':{S.settings.bridgeUrl=$('#kBridge').value.trim();S.settings.bridgeToken=$('#kToken').value.trim();
+   save();renderMenu();toast('ok','Bridge disimpan','');Sound.tick();break}
+  case'pull-camp':pullCampaigns();break;
+  case'load-camp-src':{const c=S.campaigns.find(x=>x.id===id);if(!c)break;S.activeCampaign=id;save();
+   if(!c.sourceUrl){navTo('studio');toast('info','URL sumber kosong','Unggah file video kampanye ini di Studio.');break}
+   try{clog('SCT','Mengambil sumber kampanye '+c.code+'…','info','#FFC53D');
+    const r=await fetch(c.sourceUrl);if(!r.ok)throw new Error('HTTP '+r.status);const b=await r.blob();
+    navTo('studio');await loadVideo(b,c.code+'_'+(c.sourceUrl.split('/').pop()||'sumber.mp4'));
+   }catch(err){navTo('studio');clog('SCT','Gagal ambil URL (CORS/izin): '+err.message+' — unggah file manual.','warn');
+    toast('warn','Unduh manual diperlukan','URL diblokir CORS. Unduh videonya lalu unggah di Studio.')}
+   break}
+  case'imp-tab':{impTab=el.dataset.t;$$('[data-act="imp-tab"]').forEach(x=>x.classList.toggle('on',x===el));
+   const help={brief:'Tempel teks brief kampanye dari Konten.com — rate, pool, min views, tenggat, platform, dan URL sumber dibaca otomatis.',
+    json:'Tempel JSON array kampanye: [{"code":"K01","name":"…","rate":25000,"pool":10000000,"minViews":1000,"deadline":"2026-12-01","sourceUrl":"…","platforms":["TikTok"]}]',
+    csv:'Tempel CSV dengan header: campaign,platform,url,views — untuk memperbarui tayangan & cuan.'}[impTab];
+   $('#impHelp').textContent=help;$('#impTxt').value='';break}
+  case'do-import':{
+   const txt=$('#impTxt').value.trim();if(!txt){toast('warn','Teks kosong','');return}
+   try{
+    if(impTab==='json'){const n=importJSON(txt);closeModal();renderView();Sound.cash();toast('cash','Impor berhasil',n+' kampanye baru');clog('BOSS','Impor JSON: '+n+' kampanye','success')}
+    else if(impTab==='csv'){const r=importCSV(txt);closeModal();renderView();Sound.cash();toast('cash','Views diimpor',r.n+' baris · '+num(r.views)+' views');clog('BOSS','Impor CSV: '+r.n+' submission · cuan '+money(totalCuan()),'success')}
+    else{const p=parseBrief(txt);const code='K'+String(S.campaigns.length+1).padStart(2,'0');
+     S.campaigns.push({id:uid(),code,name:p.name,rate:p.rate,pool:p.pool,minViews:p.minViews,deadline:p.deadline,
+      platforms:p.platforms,sourceUrl:p.sourceUrl,req:p.req,status:'aktif',ts:Date.now()});
+     S.activeCampaign=S.campaigns[S.campaigns.length-1].id;save();closeModal();renderView();Sound.cash();
+     toast('cash','Brief terbaca',code+' · '+money(p.rate)+'/1k · pool '+short(p.pool));
+     clog('BOSS','Brief diparse: rate '+money(p.rate)+' · pool '+short(p.pool)+' · min '+num(p.minViews),'success')}
+   }catch(err){toast('err','Impor gagal',err.message);clog('SYS','Impor: '+err.message,'error')}
+   break}
+  case'save-task':{const t=$('#tTitle').value.trim();if(!t){toast('warn','Judul wajib','');return}
+   const st=$('#tSt').value;
+   S.tasks.push({id:uid(),title:t,assignee:$('#tAsg').value,prio:$('#tPrio').value,status:st,
+    campaignId:$('#tCamp').value||null,due:Date.now()+3*864e5,order:S.tasks.filter(x=>x.status===st).length,ts:Date.now()});
+   save();closeModal();renderView();Sound.pop();toast('ok','Tugas dibuat',t);break}
+  case'play':{if(!E.video){toast('warn','Belum ada video','');break}
+   if(E.video.paused){audioGraph();if(E.actx)E.actx.resume();await E.video.play();el.innerHTML=ic('i-pause')}
+   else{E.video.pause();el.innerHTML=ic('i-play')}break}
+  case'skip':if(E.video){E.video.currentTime=clamp(E.video.currentTime+ +el.dataset.d,0,E.dur);drawWave()}break;
+  case'detect':detect();break;
+  case'make-clip':makeClips(1);break;
+  case'load-url':{const u=$('#url').value.trim();if(!u){toast('warn','URL kosong','');break}
+   try{const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const b=await r.blob();await loadVideo(b,u.split('/').pop()||'video')}
+   catch(err){toast('err','Gagal muat URL','CORS diblokir. Unggah file.');clog('SYS','URL: '+err.message,'error')}break}
+  case'render-sel':{if(!E.video){toast('warn','Belum ada video','');break}
+   el.disabled=true;el.innerHTML='<span class="spin"></span> Merender…';
+   try{const b=await renderSeg({in:E.sel.in,out:E.sel.out},null,()=>{});download('klip_seleksi.webm',b);Sound.cash();toast('cash','Klip terender','File WebM nyata diunduh.')}
+   catch(err){toast('err','Render gagal',err.message)}
+   el.disabled=false;el.innerHTML=ic('i-dl','sm')+' Render Seleksi';break}
+  case'prev-clip':{const c=S.clips.find(x=>x.id===id);if(c&&E.video){E.sel={in:c.in,out:c.out};E.sub=c.sub||E.sub;E.video.currentTime=c.in;drawWave();toast('info',c.title,fmtT(c.in)+'–'+fmtT(c.out))}break}
+  case'render-clip':{const c=S.clips.find(x=>x.id===id);if(!c)break;el.disabled=true;el.innerHTML='<span class="spin"></span>';
+   try{await renderClip(c);Sound.cash();toast('cash','Klip terender',c.title)}catch(err){toast('err','Render gagal',err.message)}
+   renderView();break}
+  case'dl-clip':{const c=S.clips.find(x=>x.id===id);if(!c)break;const b=await clipBlob(c);
+   if(b)download(c.title.replace(/[^\w\-]+/g,'_').toLowerCase()+'.webm',b);else toast('warn','File hilang','Render ulang.');break}
+  case'del-clip':{S.clips=S.clips.filter(x=>x.id!==id);await IDB.del('blob','clip:'+id);save();renderView();break}
+  case'render-all':runCmd('render semua');break;
+  case'dl-all':runCmd('unduh semua');break;
+  case'run-pipe':{const n=$('#pipeN')?+$('#pipeN').value:3;const c=$('#pipeCamp')?$('#pipeCamp').value:null;await runPipeline(n,c||S.activeCampaign);break}
+  case'stop-pipe':pipeAbort=true;clog('BOSS','Menghentikan…','warn');break;
+  case'copy-instr':copyText(INSTR[id]);break;
+  case'send-chat':sendChat();break;
+  case'chat-cmd':{const inp=$('#chatIn');if(inp){inp.value=el.dataset.c;sendChat()}break}
+  case'export-report':exportReport();break;
+  case'export-csv':exportCSV();break;
+  case'yt-pull':ytPull();break;
+  case'save-settings':{S.settings.ytKey=$('#sYT').value.trim();S.settings.ytHandle=$('#sHandle').value.trim();
+   S.settings.openaiKey=$('#sAI').value.trim();S.settings.rpm=+$('#sRPM').value||25000;
+   S.settings.bridgeUrl=$('#sBridge').value.trim();S.settings.bridgeToken=$('#sToken').value.trim();
+   save();renderMenu();renderView();Sound.ok();toast('ok','Pengaturan disimpan','');break}
+  case'code-tab':{codeTab=el.dataset.t;$$('[data-act="code-tab"]').forEach(x=>x.classList.toggle('on',x===el));
+   $('#code').innerHTML=hlCode(codeTab==='bridge'?BRIDGE_CODE:PRODUCE_CODE);break}
+  case'copy-code':copyText(codeTab==='bridge'?BRIDGE_CODE:PRODUCE_CODE);break;
+ }
+});
+document.addEventListener('change',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;
+ if(el.dataset.act==='sub-views'){const s=S.submissions.find(x=>x.id===el.dataset.id);if(s){s.views=Math.max(0,+el.value||0);save();renderView();
+  const earn=subEarning(s);if(earn>0){Sound.cash();clog('BOSS','Views diperbarui → cuan '+money(earn),'success')}}}
+ if(el.dataset.act==='sub-status'){const s=S.submissions.find(x=>x.id===el.dataset.id);if(s){s.status=el.value;save();renderView();
+  if(s.status==='paid'){Sound.cash();toast('cash','Dibayar',money(subEarning(s)));act('i-money','Submission dibayar '+money(subEarning(s)))}}}
+});
+$('#cmd').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){runCmd(e.target.value);e.target.value=''}
+ if(e.key==='Escape')e.target.blur();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeModal();$('#side').classList.remove('open')}
+ if(e.key==='/'&&!e.target.closest('input,textarea,select')){e.preventDefault();$('#cmd').focus()}
+});
+window.addEventListener('resize',debounce(()=>{if(curView==='studio')sizeWave()},180));
+window.addEventListener('hashchange',()=>{const v=location.hash.replace('#/','');if(MENUS.some(m=>m.v===v)&&v!==curView){curView=v;renderView()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&E.video&&!E.video.paused)E.video.pause()});
+
+/* ============================== MODUL GABUNGAN (team1–team5 → BOSS) ============================== */
+/* Enkripsi lokal: kunci AES-GCM acak per perangkat (tidak lagi kata sandi tetap di kode) */
+const Crypto=(()=>{let kp=null;const te=new TextEncoder(),td=new TextDecoder();
+ const b64x=b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+ const ubx=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ async function key(){if(!(window.crypto&&crypto.subtle))throw new Error('Browser tidak mendukung enkripsi (butuh https atau file lokal).');
+  if(!kp)kp=(async()=>{let k=await IDB.get('kv','ckey');if(!k){k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await IDB.set('kv','ckey',k)}return k})();return kp}
+ return{
+  async enc(o){const k=await key(),iv=crypto.getRandomValues(new Uint8Array(12));return{m:'aes2',iv:b64x(iv),d:b64x(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,te.encode(JSON.stringify(o))))}},
+  async dec(p){const k=await key();return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ubx(p.iv)},k,ubx(p.d))))},
+  b64:b64x}})();
+
+const MX_DEF={ytKey:'',ytHandle:'',openaiKey:'',geminiKey:'',geminiModel:'gemini-2.5-flash',aiProvider:'auto',bridgeUrl:'',bridgeToken:'',rpm:25000};
+S.settings=Object.assign({},MX_DEF,S.settings);S.instr=S.instr||[];
+function mergeState(p){S=Object.assign(S,p);S.settings=Object.assign({},MX_DEF,p.settings||{});S.instr=p.instr||[]}
+let _saveT=null,_saveWarned=false;
+function save(){clearTimeout(_saveT);_saveT=setTimeout(saveNow,280)}
+async function saveNow(){try{await IDB.set('kv','state2',await Crypto.enc(S))}catch(e){if(!_saveWarned){_saveWarned=true;toast('err','Gagal menyimpan data','Penyimpanan browser penuh atau diblokir. Segera unduh cadangan (menu Integrasi).')}}}
+async function load(){
+ try{
+  const d=await IDB.get('kv','state2');
+  if(d){mergeState(await Crypto.dec(d));return}
+  const old=await IDB.get('kv','state');
+  if(old){let msgs=[];try{msgs=await CryptoLegacy.dec(old.messages)}catch(e){}
+   mergeState(Object.assign({},old,{messages:msgs}));await saveNow();
+   if(await IDB.get('kv','state2'))await IDB.del('kv','state')}
+ }catch(e){setTimeout(()=>toast('err','Data tersimpan tidak bisa dibaca',e.message+' — gunakan Pulihkan Cadangan bila ada.'),600)}
+}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+window.addEventListener('pagehide',()=>{saveNow()});
+
+/* Lapisan AI: Gemini (gratis) atau OpenAI */
+function wavB64(f,sr){const n=f.length,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,f[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}return Crypto.b64(buf)}
+function parseJSONLoose(t){t=String(t).trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();try{return JSON.parse(t)}catch(e){const m=t.match(/\[[\s\S]*\]/);if(m)return JSON.parse(m[0]);throw new Error('Balasan AI bukan JSON valid')}}
+const AI={
+ prov(){const s=S.settings,p=s.aiProvider||'auto';if(p==='gemini')return s.geminiKey?'gemini':null;if(p==='openai')return s.openaiKey?'openai':null;return s.geminiKey?'gemini':(s.openaiKey?'openai':null)},
+ ready(){return !!this.prov()},
+ async text(prompt,o={}){const p=this.prov();if(!p)throw new Error('Kunci AI belum diisi (menu Integrasi).');return p==='gemini'?this.gemCall([{text:prompt}],o):this.oai(prompt,o)},
+ async gemCall(parts,o={}){const s=S.settings,model=s.geminiModel||'gemini-2.5-flash';
+  const body={contents:[{role:'user',parts}],generationConfig:{temperature:o.temp??.4}};
+  if(o.system)body.systemInstruction={parts:[{text:o.system}]};if(o.json)body.generationConfig.responseMimeType='application/json';
+  for(let a=0;a<4;a++){
+   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':s.geminiKey},body:JSON.stringify(body)});
+   if(r.status===429||r.status===503){await wait(4000*(a+1));continue}
+   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error?.message||('HTTP '+r.status));
+   const t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');
+   if(!t)throw new Error(j.promptFeedback?.blockReason?('Diblokir: '+j.promptFeedback.blockReason):'Respons kosong');return t}
+  throw new Error('Gemini sibuk atau kuota gratis habis. Coba lagi beberapa menit.')},
+ async oai(prompt,o={}){const m=[];if(o.system)m.push({role:'system',content:o.system});m.push({role:'user',content:prompt});
+  const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+S.settings.openaiKey,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',temperature:o.temp??.4,messages:m})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error?.message||('HTTP '+r.status));return j.choices[0].message.content},
+ async transcribeGemini(blob,onP){
+  const ab=await blob.arrayBuffer();const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();let buf;
+  try{buf=await ctx.decodeAudioData(ab)}catch(e){throw new Error('Audio video tidak bisa didekode (file terlalu besar/format tidak didukung).')}finally{ctx.close&&ctx.close()}
+  if(buf.duration>5400)throw new Error('Video lebih dari 90 menit. Potong dulu agar muat kuota gratis.');
+  const SR=16000,oc=new OfflineAudioContext(1,Math.ceil(buf.duration*SR),SR),sn=oc.createBufferSource();sn.buffer=buf;sn.connect(oc.destination);sn.start();
+  const pcm=(await oc.startRendering()).getChannelData(0),CH=300*SR,n=Math.ceil(pcm.length/CH),segs=[];
+  for(let i=0;i<n;i++){
+   const data=wavB64(pcm.subarray(i*CH,Math.min(pcm.length,(i+1)*CH)),SR);
+   const q='Transkripsikan audio ini apa adanya (bahasa asli pembicara). Balas HANYA JSON array: [{"start":detik,"end":detik,"text":"..."}]. Timestamp dalam detik dihitung dari awal audio ini. Satu objek per kalimat atau frasa (2-12 detik).';
+   const arr=parseJSONLoose(await this.gemCall([{text:q},{inlineData:{mimeType:'audio/wav',data}}],{json:true,temp:.1}));
+   arr.forEach(x=>segs.push({start:i*300+(+x.start||0),end:i*300+(+x.end||0),text:String(x.text||'').trim()}));
+   onP&&onP((i+1)/n)}
+  return segs.filter(s=>s.text)}
+};
+async function aiAnalyze(){
+ if(!E.blob)return null;
+ if(AI.prov()==='openai')return aiAnalyzeOpenAI();
+ setAgent('analyst','working',10,'Menyiapkan audio…');
+ const segs=await AI.transcribeGemini(E.blob,p=>setAgent('analyst','working',10+Math.round(p*55),'Gemini transkrip…'));
+ if(!segs.length)throw new Error('Transkrip kosong (audio tidak jelas?)');
+ E.segs=segs;E.transcript=segs.map(s=>s.text).join(' ');
+ alog(agent('analyst'),'Transkrip Gemini: '+segs.length+' segmen','success');
+ setAgent('analyst','working',70,'Gemini pilih momen…');
+ const tx=segs.map(s=>'['+Math.round(s.start)+'-'+Math.round(s.end)+'] '+s.text).join('\n').slice(0,60000);
+ const arr=parseJSONLoose(await AI.text('Dari transkrip bertimestamp (detik) ini, pilih 6 segmen klip viral berdurasi 30-60 detik yang berawal dan berakhir di batas kalimat. Balas JSON array [{"start":detik,"end":detik,"title":"...","caption":"...","score":0-100}].\n'+tx,{json:true}));
+ const ok=arr.filter(s=>isFinite(s.start)&&isFinite(s.end)&&s.end>s.start&&s.start>=0&&s.start<(E.dur||1e9));
+ if(!ok.length)throw new Error('AI tidak mengembalikan segmen valid');
+ E.highlights=ok.map(s=>({t:(s.start+s.end)/2,len:clamp(s.end-s.start,8,60),score:s.score||82,title:s.title,caption:s.caption,start:s.start,end:Math.min(s.end,E.dur||s.end)}));
+ alog(agent('analyst'),'Gemini memilih '+ok.length+' segmen (nyata)','success');return ok}
+
+/* Chat tim: AI sungguhan bila kunci ada; jujur bila belum */
+function pushBot(text){S.messages.push({id:uid(),uid:'bot',text,ts:Date.now()});save();const b=$('#msgs');if(b){b.innerHTML=chatHtml();b.scrollTop=b.scrollHeight}Sound.pop()}
+function mxCtx(){const c=S.campaigns.find(x=>x.id===S.activeCampaign);return JSON.stringify({kampanye_aktif:c?{kode:c.code,nama:c.name,rate_per_1000_views:c.rate,pool:c.pool,min_views:c.minViews,aturan:c.req,platform:c.platforms}:null,jumlah_kampanye:S.campaigns.length,klip:S.clips.length,klip_terender:S.clips.filter(x=>x.hasFile).length,submission:S.submissions.length,total_views:totalViews(),cuan_terkunci:totalCuan(),sumber:S.sourceName||null,durasi_detik:Math.round(E.dur||0)})}
+function botReply(txt){const t=(txt||'').trim();
+ if(/^\/(status|cuan|klip|kampanye)/i.test(t))return botReplyLocal(t);
+ if(!AI.ready()){pushBot('AI belum terhubung, jadi saya belum bisa menjawab pertanyaan bebas. Isi kunci Gemini (gratis) di menu Integrasi. Sementara itu pakai /status /cuan /klip /kampanye atau perintah di bar atas.');return}
+ const hist=S.messages.slice(-9,-1).map(m=>(m.uid==='bot'?'Asisten':'BOSS')+': '+m.text).join('\n');
+ AI.text('Data aplikasi saat ini (JSON): '+mxCtx()+'\n\nRiwayat:\n'+hist+'\n\nBOSS: '+t,{system:'Anda asisten operasional ARUS BOSS (klip video, kampanye, cuan). Jawab singkat dalam bahasa Indonesia, hanya berdasar data yang diberikan; jangan mengarang angka. Anda tidak bisa menjalankan aksi; arahkan BOSS ke perintah bar atas (produksi, render semua, submit, cuan) bila perlu.'}).then(pushBot).catch(e=>pushBot('Gagal menghubungi AI: '+e.message))}
+
+/* Subtitle SRT dari transkrip nyata */
+function srtTs(s){s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60),ms=Math.round((s%1)*1000);const p=(n,l)=>String(n).padStart(l||2,'0');return p(h)+':'+p(m)+':'+p(x)+','+p(ms,3)}
+function exportSRT(){
+ if(!E.segs||!E.segs.length){toast('warn','Belum ada transkrip','Jalankan produksi/deteksi dengan kunci AI aktif (transkrip tidak tersimpan setelah halaman ditutup).');return}
+ const clips=S.clips.filter(c=>c.out>c.in);if(!clips.length){toast('warn','Belum ada klip','');return}let n=0;
+ clips.forEach(c=>{let k=0,o='';E.segs.forEach(s=>{if(s.end<=c.in||s.start>=c.out)return;const a=Math.max(s.start,c.in)-c.in,b=Math.min(s.end,c.out)-c.in;o+=(++k)+'\n'+srtTs(a)+' --> '+srtTs(b)+'\n'+s.text+'\n\n'});
+  if(k){download((c.title||'klip').replace(/[^\w\-]+/g,'_').toLowerCase()+'.srt',o,'text/plain');n++}});
+ toast(n?'ok':'warn',n?'Subtitle diunduh':'Tidak ada kalimat di rentang klip',n?n+' file .srt':'')}
+
+/* Cadangan & pemulihan */
+function backupData(withKeys){const o=JSON.parse(JSON.stringify(S));if(!withKeys)o.settings=Object.assign({},o.settings,{ytKey:'',openaiKey:'',geminiKey:'',bridgeToken:''});download('arus-boss-cadangan-'+dateV(Date.now())+'.json',JSON.stringify(o,null,2),'application/json');toast('ok','Cadangan diunduh',withKeys?'Berisi kunci API — simpan aman.':'Tanpa kunci API. Video/klip tidak ikut (hanya data).')}
+function restoreData(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!Array.isArray(o.campaigns)||!Array.isArray(o.tasks))throw new Error('Bukan file cadangan ARUS BOSS');
+ if(!confirm('Timpa data saat ini dengan cadangan ini? (Kunci API Anda yang sekarang dipertahankan bila cadangan tanpa kunci.)'))return;
+ const keep=S.settings;mergeState(o);['ytKey','openaiKey','geminiKey','bridgeToken'].forEach(k=>{if(!S.settings[k])S.settings[k]=keep[k]||''});
+ S.clips.forEach(c=>{c.hasFile=false});await saveNow();renderView();toast('ok','Cadangan dipulihkan','File klip perlu dirender ulang.')}catch(e){toast('err','Gagal memulihkan',e.message)}};i.click()}
+CMDS.push({c:'srt',d:'Unduh subtitle .srt per klip (butuh transkrip AI)',f:()=>exportSRT()},{c:'cadangan',d:'Unduh cadangan data (tanpa kunci API)',f:()=>backupData(false)},{c:'pulihkan',d:'Pulihkan data dari file cadangan',f:()=>restoreData()});
+
+/* ===== Menu Instruksi Agen (dari team1) — instruksi dirakit dari data nyata, dijalankan ke AI sungguhan ===== */
+let mxAgent='analyst',mxBusy=false;
+const mxCamp=()=>{const c=S.campaigns.find(x=>x.id===S.activeCampaign);return c?`Kampanye aktif: ${c.code} — ${c.name}. Rate ${money(c.rate)}/1000 views, pool ${money(c.pool)}, minimal ${num(c.minViews)} views (di bawah itu bayaran 0), platform ${(c.platforms||[]).join('/')}. Aturan: ${c.req||'(belum diisi)'}`:'Belum ada kampanye aktif.'};
+const mxSrc=()=>S.sourceName?`Sumber video: ${S.sourceName} (${fmtT(E.dur||0)})`:'Belum ada video sumber.';
+const MX_TPL=[
+ {agent:'scout',title:'Nilai kampanye & daftar periksa kepatuhan',needs:'campaign',build:()=>`PERAN: Anda Scout, agen penilai kampanye.\nTUGAS: Nilai kelayakan kampanye dan buat daftar periksa kepatuhan sebelum produksi.\nDATA:\n${mxCamp()}\n${mxSrc()}\nLANGKAH:\n1. Ringkas syarat wajib.\n2. Hitung estimasi pendapatan untuk 10.000, 50.000, 100.000 views (views/1000 x rate; 0 bila di bawah minimal views).\n3. Sebut risiko (hak cipta, hashtag, durasi, deadline).\n4. Putuskan ambil atau lewati beserta alasan.\nBATASAN: Jangan mengarang aturan yang tidak ada di data; tandai "perlu dicek".\nOUTPUT: Poin singkat.`},
+ {agent:'analyst',title:'Pilih momen viral dari transkrip',needs:'transcript',build:()=>`PERAN: Anda Analyst, agen pemilih momen klip.\nTUGAS: Dari transkrip, pilih 5 momen berpotensi viral.\nDATA:\n${mxSrc()}\nTRANSKRIP:\n${(E.segs&&E.segs.length?E.segs.map(s=>'['+Math.round(s.start)+'-'+Math.round(s.end)+'] '+s.text).join('\n'):E.transcript||'').slice(0,40000)}\nLANGKAH: Untuk tiap momen beri rentang detik, alasan viral, hook 3 detik pertama, dan skor 0-100.\nBATASAN: Jangan memotong di tengah kalimat; durasi 30-60 detik.\nOUTPUT: Daftar bernomor.`},
+ {agent:'clipper',title:'Rencana potongan dari highlight terdeteksi',needs:'highlights',build:()=>`PERAN: Anda Clipper, agen penyusun klip vertikal 9:16.\nTUGAS: Susun rencana potongan dari highlight berikut.\nDATA:\n${mxCamp()}\n${mxSrc()}\nHIGHLIGHT: ${JSON.stringify((E.highlights||[]).slice(0,12).map(h=>({mulai:Math.round(h.start??h.t-h.len/2),selesai:Math.round(h.end??h.t+h.len/2),skor:h.score,judul:h.title||null})))}\nLANGKAH: Urutkan menurut potensi, usulkan titik potong yang rapi, judul, dan hook pembuka tiap klip.\nBATASAN: Patuhi durasi dan aturan kampanye.\nOUTPUT: Tabel teks singkat.`},
+ {agent:'editor',title:'Caption & hashtag per klip',needs:'clips',build:()=>`PERAN: Anda Editor, agen finishing.\nTUGAS: Tulis caption dan hashtag tiap klip.\nDATA:\n${mxCamp()}\nKLIP: ${JSON.stringify(S.clips.slice(-8).map(c=>({judul:c.title,durasi_detik:Math.round(c.out-c.in),skor:c.score})))}\nLANGKAH: Caption maks 150 karakter dengan hook, 5 hashtag relevan, dan pastikan hashtag wajib kampanye ada.\nBATASAN: Jangan menjanjikan hasil/penghasilan; patuhi aturan kampanye.\nOUTPUT: Per klip: caption + hashtag.`},
+ {agent:'closer',title:'Evaluasi performa & jadwal tayang',needs:'submissions',build:()=>`PERAN: Anda Closer, agen evaluasi dan penjadwalan.\nTUGAS: Evaluasi submission dan susun jadwal tayang berikutnya.\nDATA:\n${mxCamp()}\nSUBMISSION: ${JSON.stringify(S.submissions.slice(-20).map(s=>({platform:s.platform,views:s.views,status:s.status,estimasi_cuan:Math.round(subEarning(s))})))}\nCUAN TERKUNCI TOTAL: ${money(totalCuan())}\nLANGKAH: Bandingkan platform, tandai klip yang belum mencapai minimal views, usulkan jadwal untuk klip berikutnya.\nBATASAN: Maks 2 klip per platform per hari; jangan mengarang data yang tidak ada.\nOUTPUT: Ringkasan + jadwal.`}];
+const MX_NEED={campaign:()=>S.campaigns.length,transcript:()=>E.transcript||(E.segs&&E.segs.length),highlights:()=>(E.highlights||[]).length,clips:()=>S.clips.length,submissions:()=>S.submissions.length};
+const MX_NEEDMSG={campaign:'Buat/impor kampanye dulu (menu Konten.com).',transcript:'Transkrip belum ada: jalankan "produksi" atau deteksi dengan kunci AI aktif.',highlights:'Highlight belum ada: muat video lalu ketik "deteksi".',clips:'Belum ada klip: ketik "klip 3".',submissions:'Belum ada submission: ketik "submit <kode> <platform> <views>".'};
+async function runInstr(agentId,title,prompt){
+ if(mxBusy)return;if(!AI.ready()){toast('warn','AI belum terhubung','Isi kunci Gemini di Integrasi.');navTo('integrasi');return}
+ mxBusy=true;setAgent(agentId,'working',40,title);const o=$('#mxOut');if(o)o.innerHTML='<div class="notice">'+ic('i-clock')+'<div>Menjalankan ke '+esc(AI.prov())+'…</div></div>';
+ try{const t=await AI.text(prompt,{system:'Anda adalah agen '+agent(agentId).name+' ('+agent(agentId).role+') dalam tim ARUS BOSS. Jawab dalam bahasa Indonesia, konkret, hanya berdasar data yang diberikan; jangan mengarang angka.'});
+  S.instr.unshift({id:uid(),agent:agentId,title,prompt,out:t,ts:Date.now()});S.instr.length=Math.min(S.instr.length,8);save();
+  alog(agent(agentId),'Instruksi selesai: '+title,'success');setAgent(agentId,'done',100,'');Sound.ok()}
+ catch(e){alog(agent(agentId),'Instruksi gagal: '+e.message,'error');setAgent(agentId,'idle',0,'');toast('err','Instruksi gagal',e.message)}
+ mxBusy=false;if(curView==='instruksi')renderView()}
+function vInstruksi(){
+ return`<div class="card pad reveal"><div class="sect-h"><h3>${ic('i-terminal')} Instruksi Agen</h3><span class="chip ${AI.ready()?'ok':''} mono">${AI.ready()?'AI: '+AI.prov():'AI belum terhubung'}</span></div>
+ <p class="small muted" style="margin-bottom:13px">Instruksi dirakit otomatis dari data nyata Anda (kampanye aktif, sumber, transkrip, klip, submission), lalu dijalankan ke model AI. Hasilnya teks asli dari model, bukan simulasi.</p>
+ <div class="be-grid">${MX_TPL.map((t,i)=>{const a=agent(t.agent);const ok=MX_NEED[t.needs]();return`<div class="card be-card" style="--ac:${a.color}"><div class="b-ic" style="background:${a.color}18;color:${a.color}">${ic(a.icon,'lg')}</div><b>${esc(t.title)}</b><p class="tiny dim">${esc(a.name)} · ${esc(a.role)}</p>
+  <pre class="codeblock" style="max-height:130px;overflow:auto;white-space:pre-wrap;font-size:11px">${esc(t.build())}</pre>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button class="btn sm pri" data-x="tpl-run" data-i="${i}">${ic('i-send','sm')} Jalankan ke AI</button><button class="btn sm" data-x="tpl-copy" data-i="${i}">${ic('i-copy','sm')} Salin</button></div>${ok?'':`<div class="tiny" style="color:var(--warn);margin-top:6px">${esc(MX_NEEDMSG[t.needs])}</div>`}</div>`}).join('')}</div></div>
+ <div class="card pad reveal" style="margin-top:14px"><div class="sect-h"><h3>${ic('i-sliders')} Rakit Instruksi Sendiri</h3></div>
+  <div class="field"><label>Agen</label><select class="inp" id="mxAg">${AGENTS.map(a=>`<option value="${a.id}" ${a.id===mxAgent?'selected':''}>${esc(a.name)} — ${esc(a.role)}</option>`).join('')}</select></div>
+  <div class="field"><label>Tugas / objektif</label><textarea class="inp" id="mxObj" rows="2" placeholder="Apa yang harus dikerjakan agen…"></textarea></div>
+  <div class="field"><label>Batasan & aturan</label><textarea class="inp" id="mxCon" rows="2" placeholder="Aturan yang harus dipatuhi…"></textarea></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-x="b-run">${ic('i-send','sm')} Jalankan ke AI</button><button class="btn" data-x="b-copy">${ic('i-copy','sm')} Salin teks</button></div></div>
+ <div class="card pad reveal" style="margin-top:14px" id="mxOut"><div class="sect-h"><h3>${ic('i-chat')} Hasil</h3><span class="chip mono">${S.instr.length}</span></div>
+  ${S.instr.length?S.instr.map(r=>`<div style="margin-bottom:14px"><div class="tiny dim" style="margin-bottom:5px"><b style="color:${agent(r.agent)?.color||'#fff'}">${esc(agent(r.agent)?.name||r.agent)}</b> · ${esc(r.title)} · ${rel(r.ts)}</div><pre class="codeblock" style="white-space:pre-wrap;max-height:300px;overflow:auto">${esc(r.out)}</pre><button class="btn xs" data-x="ins-copy" data-id="${r.id}" style="margin-top:6px">${ic('i-copy','sm')} Salin hasil</button></div>`).join(''):'<div class="tiny dim">Belum ada hasil. Jalankan salah satu instruksi di atas.</div>'}</div>`}
+function mxBuilt(){const a=agent($('#mxAg').value);return`PERAN: Anda adalah ${a.name}, agen ${a.role.toLowerCase()}.\nTUGAS: ${$('#mxObj').value.trim()||'(belum diisi)'}\nDATA:\n${mxCamp()}\n${mxSrc()}\nBATASAN: ${$('#mxCon').value.trim()||'(tidak ada)'}\nOUTPUT: Ringkas dan bisa langsung dipakai.`}
+
+/* ===== Panduan & Arah (dari team5 + team2) — status dihitung dari data nyata, bukan centang manual ===== */
+function vPanduan(){
+ const st=[{t:'Hubungkan kunci AI (Gemini gratis)',d:'Integrasi → isi kunci dari aistudio.google.com/apikey',ok:AI.ready(),v:'integrasi'},
+  {t:'Buat atau impor kampanye',d:'Konten.com → Kampanye baru, impor brief, atau tarik dari bridge',ok:S.campaigns.length>0,v:'konten'},
+  {t:'Muat video sumber yang Anda berhak pakai',d:'Studio Klip → pilih file video dari perangkat',ok:!!E.video,v:'studio'},
+  {t:'Produksi klip terender',d:'Ketik di bar atas: produksi 3',ok:S.clips.some(c=>c.hasFile),v:'studio'},
+  {t:'Tayangkan, lalu catat views asli',d:'Unggah klip sesuai aturan kampanye; ketik: submit <kode> <platform> <views>',ok:S.submissions.some(s=>s.views>0),v:'cuan'},
+  {t:'Cuan terhitung',d:'Cuan & Laporan menghitung views ÷ 1000 × rate (bila lewat minimal views)',ok:totalCuan()>0,v:'cuan'}];
+ const done=st.filter(x=>x.ok).length;
+ return`<div class="card pad reveal"><div class="sect-h"><h3>${ic('i-flag')} Panduan Mulai</h3><span class="chip mono">${done}/${st.length}</span></div>
+  <div class="pbar" style="height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:12px"><i style="display:block;height:100%;width:${Math.round(done/st.length*100)}%;background:linear-gradient(90deg,var(--teal),var(--gold))"></i></div>
+  ${st.map((x,i)=>`<div style="display:flex;gap:11px;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)"><span style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;background:${x.ok?'var(--lime)':'rgba(255,255,255,.08)'};color:${x.ok?'#07080F':'var(--tx3)'};font-size:12px;font-weight:700">${x.ok?'✓':i+1}</span><div style="flex:1"><b style="font-size:13px">${esc(x.t)}</b><div class="tiny dim">${esc(x.d)}</div></div>${x.ok?'':`<button class="btn xs" data-x="goto" data-v="${x.v}">Buka</button>`}</div>`).join('')}</div>
+ <div class="card pad reveal" style="margin-top:14px"><div class="sect-h"><h3>${ic('i-zap')} Uji Koneksi Nyata</h3></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-x="g-test">${ic('i-zap','sm')} Uji AI</button><button class="btn" data-x="bridge-test">${ic('i-link','sm')} Uji Bridge</button></div><div id="mxTest" style="margin-top:11px"></div></div>
+ <div class="card pad reveal" style="margin-top:14px"><div class="sect-h"><h3>${ic('i-info')} Arah Produk</h3></div>
+  <p class="small" style="margin-bottom:10px"><b>ARUS BOSS adalah lapisan orkestrasi produksi konten</b>: satu tempat dari materi mentah, ke klip siap tayang, sampai cuan tercatat.</p>
+  <div class="tiny dim" style="margin-bottom:8px">Alur inti: Sumber → Analisis momen → Potong → Render → Tayang & catat cuan</div>
+  <div class="frow"><div class="field"><label style="color:var(--lime)">Masuk ruang lingkup</label><div class="tiny dim" style="line-height:1.7">Kampanye & pencatatan cuan · deteksi momen (audio + AI) · render klip 9:16 + subtitle · papan tugas · chat/instruksi AI · cadangan data</div></div>
+  <div class="field"><label style="color:var(--danger)">Tidak dikejar</label><div class="tiny dim" style="line-height:1.7">Pengganti editor profesional · unduh video YouTube/Konten.com otomatis · upload otomatis ke platform · generatif video dari teks</div></div></div></div>
+ <div class="card pad reveal" style="margin-top:14px"><div class="sect-h"><h3>${ic('i-warn')} Bila Gagal</h3></div><div class="tiny dim" style="line-height:1.8">
+  <b>Gemini 429 / kuota habis:</b> tier gratis punya batas per menit & per hari; tunggu atau ganti model ke flash-lite di Integrasi.<br>
+  <b>Transkrip gagal pada video besar:</b> browser mendekode audio di memori; potong video &lt; 90 menit atau pakai file lebih kecil.<br>
+  <b>Bridge gagal:</b> pastikan URL https, token benar, dan Worker membalas header CORS (Access-Control-Allow-Origin & Authorization).<br>
+  <b>Render macet:</b> biarkan tab tetap terlihat selama render; browser menahan animasi di tab tersembunyi.<br>
+  <b>Data hilang setelah bersihkan browser:</b> data hidup di penyimpanan browser; unduh cadangan rutin (perintah: cadangan).</div></div>`}
+async function mxTest(kind){const o=$('#mxTest');const show=(ok,m)=>{if(o)o.innerHTML=`<div class="notice ${ok?'ok':''}">${ic(ok?'i-check':'i-warn')}<div>${esc(m)}</div></div>`};const t0=performance.now();
+ try{
+  if(kind==='ai'){if(!AI.ready())throw new Error('Kunci AI belum diisi.');const r=await AI.text('Balas persis satu kata: SIAP',{temp:0});show(true,'AI ('+AI.prov()+') merespons "'+r.trim().slice(0,40)+'" dalam '+Math.round(performance.now()-t0)+' ms.')}
+  else{const{bridgeUrl,bridgeToken}=S.settings;if(!bridgeUrl)throw new Error('URL bridge belum diisi (Integrasi).');
+   const r=await fetch(bridgeUrl.replace(/\/$/,'')+'/campaigns',{headers:bridgeToken?{Authorization:'Bearer '+bridgeToken}:{},cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+   const d=await r.json();const n=Array.isArray(d)?d.length:(d.campaigns||[]).length;show(true,'Bridge terhubung: '+n+' kampanye terbaca dalam '+Math.round(performance.now()-t0)+' ms.')}
+ }catch(e){show(false,(kind==='ai'?'Uji AI gagal: ':'Uji bridge gagal: ')+e.message+(kind==='bridge'?' (cek URL https, token, dan CORS di Worker)':''))}}
+
+/* Kartu AI + cadangan di menu Integrasi */
+function aiCard(){const s=S.settings;
+ return`<div class="card pad reveal" style="margin-bottom:14px"><div class="sect-h"><h3>${ic('i-spark')} AI: Gemini (gratis) atau OpenAI</h3><span class="chip ${AI.ready()?'ok':''} mono">${AI.ready()?AI.prov():'belum aktif'}</span></div>
+  <div class="frow"><div class="field"><label>Gemini API Key (Google AI Studio)</label><input class="inp" id="gKey" type="password" value="${esc(s.geminiKey)}" placeholder="AIza…" autocomplete="off"></div>
+  <div class="field"><label>Model Gemini</label><select class="inp" id="gModel">${['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.5-pro'].map(m=>`<option ${m===s.geminiModel?'selected':''}>${m}</option>`).join('')}</select></div></div>
+  <div class="field"><label>Penyedia yang dipakai</label><select class="inp" id="gProv">${[['auto','Otomatis (Gemini dulu, lalu OpenAI)'],['gemini','Gemini saja'],['openai','OpenAI saja']].map(([v,l])=>`<option value="${v}" ${v===(s.aiProvider||'auto')?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-x="g-save">${ic('i-check','sm')} Simpan AI</button><button class="btn" data-x="g-test">${ic('i-zap','sm')} Uji AI</button></div><div id="mxTest" style="margin-top:10px"></div>
+  <div class="notice" style="margin-top:12px">${ic('i-shield')}<div><b>Keamanan kunci.</b> Kunci hanya disimpan terenkripsi di browser perangkat ini dan dikirim langsung ke Google/OpenAI, tidak ke server lain. Siapa pun yang memakai perangkat/akun browser Anda bisa memakainya, jadi jangan isi kunci di komputer bersama. Contoh kode bridge di bawah adalah templat: endpoint dan selektor halaman Konten.com <b>belum terverifikasi</b>. Jalur paling andal adalah impor brief/CSV di menu Konten.com.</div></div></div>
+ <div class="card pad reveal" style="margin-bottom:14px"><div class="sect-h"><h3>${ic('i-dl')} Cadangan & Subtitle</h3></div>
+  <p class="tiny dim" style="margin-bottom:10px">Data hidup di penyimpanan browser. Unduh cadangan rutin; membersihkan data browser menghapusnya.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-x="bk">${ic('i-dl','sm')} Unduh cadangan (tanpa kunci)</button><button class="btn" data-x="bk-keys">${ic('i-key','sm')} Cadangan + kunci</button><button class="btn" data-x="bk-restore">${ic('i-upload','sm')} Pulihkan</button><button class="btn" data-x="srt">${ic('i-film','sm')} Subtitle .srt</button></div></div>`}
+const _vInt=vIntegrasi;vIntegrasi=function(){return aiCard()+_vInt()};
+const _vDeck=vDeck;vDeck=function(){const fr=(!S.campaigns.length&&!AI.ready()&&!E.video)?`<div class="card pad reveal" style="margin-bottom:14px;border:1px solid var(--gold)"><div class="sect-h"><h3>${ic('i-flag')} Mulai di sini</h3><span class="chip mono">aplikasi kosong, tanpa data contoh</span></div><p class="small muted" style="margin-bottom:11px">1) Isi kunci Gemini gratis di Integrasi · 2) Buat/impor kampanye di Konten.com · 3) Muat video sumber di Studio Klip, lalu ketik: <span class="mono">produksi 3</span></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-x="goto" data-v="panduan">Buka Panduan</button><button class="btn" data-x="goto" data-v="integrasi">Isi kunci AI</button></div></div>`:'';return fr+_vDeck()};
+const _rm=renderMenu;renderMenu=function(){_rm();const c=$('#cAI');if(c){c.classList.toggle('on',AI.ready());c.innerHTML='<i class="dot"></i> '+(AI.prov()==='gemini'?'Gemini':AI.prov()==='openai'?'OpenAI':'AI')}};
+MENUS.splice(MENUS.length-1,0,{v:'instruksi',icon:'i-terminal',label:'Instruksi Agen'},{v:'panduan',icon:'i-flag',label:'Panduan & Arah'});
+window.EXTRA_VIEWS={instruksi:vInstruksi,panduan:vPanduan};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-x]');if(!el)return;const x=el.dataset.x;
+ switch(x){
+  case'goto':navTo(el.dataset.v);break;
+  case'tpl-run':{const t=MX_TPL[+el.dataset.i];if(!MX_NEED[t.needs]()){toast('warn','Data belum lengkap',MX_NEEDMSG[t.needs]);break}runInstr(t.agent,t.title,t.build());break}
+  case'tpl-copy':copyText(MX_TPL[+el.dataset.i].build());break;
+  case'b-run':{const obj=$('#mxObj').value.trim();if(!obj){toast('warn','Tugas kosong','Isi objektif dulu.');break}mxAgent=$('#mxAg').value;runInstr(mxAgent,obj.slice(0,60),mxBuilt());break}
+  case'b-copy':copyText(mxBuilt());break;
+  case'ins-copy':{const r=S.instr.find(v=>v.id===el.dataset.id);if(r)copyText(r.out);break}
+  case'g-save':{S.settings.geminiKey=$('#gKey').value.trim();S.settings.geminiModel=$('#gModel').value;S.settings.aiProvider=$('#gProv').value;save();renderMenu();renderView();toast('ok','Pengaturan AI disimpan','');break}
+  case'g-test':{const k=$('#gKey');if(k){S.settings.geminiKey=k.value.trim();S.settings.geminiModel=$('#gModel').value;S.settings.aiProvider=$('#gProv').value;save();renderMenu()}mxTest('ai');break}
+  case'bridge-test':mxTest('bridge');break;
+  case'bk':backupData(false);break;
+  case'bk-keys':backupData(true);break;
+  case'bk-restore':restoreData();break;
+  case'srt':exportSRT();break;
+ }});
+
+/* ===== Perintah tunggal: mulai — menjalankan seluruh tim AI berurutan ===== */
+async function mulaiSemua(a){
+ if(pipeRun||mxBusy){toast('warn','Tim sedang bekerja','Tunggu selesai atau ketik: hentikan');return}
+ if(!E.video){toast('warn','Muat video dulu','Studio Klip → pilih video sumber, lalu ketik: mulai');navTo('studio');return}
+ let cid=S.activeCampaign;
+ if(a[1]){const c=S.campaigns.find(x=>x.code.toUpperCase()===a[1].toUpperCase());if(!c){toast('warn','Kode tidak ada',a[1]);return}cid=c.id}
+ if(!cid||!S.campaigns.some(x=>x.id===cid)){toast('warn','Belum ada kampanye','Buat dulu, contoh: kampanye K01 25000 10000000');navTo('konten');return}
+ S.activeCampaign=cid;save();const n=clamp(parseInt(a[0])||3,1,6);
+ clog('BOSS','MULAI: seluruh tim AI bekerja ('+n+' klip)','cmd');
+ if(!AI.ready())toast('info','Tanpa kunci AI','Highlight memakai energi audio; penilaian & caption dilewati.');
+ if(AI.ready())await runInstr('scout',MX_TPL[0].title,MX_TPL[0].build());
+ if(pipeAbort)return;
+ await runPipeline(n,cid);
+ if(AI.ready()&&S.clips.length)await runInstr('editor',MX_TPL[3].title,MX_TPL[3].build());
+ if(AI.ready()&&S.submissions.some(s=>s.views>0))await runInstr('closer',MX_TPL[4].title,MX_TPL[4].build());
+ clog('BOSS','MULAI selesai. Render ada di Studio Klip; hasil AI di Instruksi Agen.','success');
+ if(AI.ready())navTo('instruksi')}
+CMDS.push({c:'mulai [jumlah] [kode]',d:'SATU PERINTAH: Scout nilai kampanye → produksi klip → Editor tulis caption → Closer evaluasi',f:mulaiSemua});
+
+/* ============================== INIT ============================== */
+(async function init(){
+ await load();
+ const v=location.hash.replace('#/','');curView=MENUS.some(m=>m.v===v)?v:'deck';
+ if(window.ARUS_DEMO_SEED===true&&!S.campaigns.length&&!S.tasks.length){
+  S.campaigns.push({id:uid(),code:'K01',name:'Kliping Podcast Nusantara',sourceUrl:'',rate:25000,pool:12000000,minViews:1000,
+   deadline:Date.now()+6*864e5,platforms:['TikTok','Reels','Shorts'],req:'Wajib hashtag #KontenKlip, durasi 30–60 detik, subtitle aktif.',status:'aktif',ts:Date.now()});
+  S.activeCampaign=S.campaigns[0].id;
+  S.tasks.push({id:uid(),title:'Muat sumber video kampanye K01',assignee:'clip1',status:'backlog',prio:'tinggi',due:Date.now()+864e5,order:0,campaignId:S.activeCampaign,ts:Date.now()});
+  S.tasks.push({id:uid(),title:'Produksi 3 klip vertikal 9:16',assignee:'clip2',status:'backlog',prio:'kritis',due:Date.now()+2*864e5,order:1,campaignId:S.activeCampaign,ts:Date.now()});
+  S.tasks.push({id:uid(),title:'QC subtitle & audio',assignee:'qc',status:'review',prio:'sedang',due:Date.now()+2*864e5,order:0,campaignId:S.activeCampaign,ts:Date.now()});
+  save();
+ }
+ renderView();renderRail();
+ try{const b=await IDB.get('blob','source');const n=await IDB.get('kv','sourceName');
+  if(b){clog('SYS','Memulihkan video tersimpan…','info');await loadVideo(b,n||'video')}}catch(e){}
+ for(const c of S.clips){if(c.hasFile){const b=await clipBlob(c);if(!b){c.hasFile=false}}}
+ save();renderView();
+ clog('BOSS','ARUS BOSS siap. Satu file, 8 menu, tim AI nyata.','success');
+ clog('SYS','Ketik "bantu" untuk daftar perintah. Contoh: produksi 3 K01','info');
+ setTimeout(()=>toast('cash','Selamat datang, BOSS','Ketik perintah di atas, atau klik kartu Perintah Cepat.'),800);
+})();
+</script>
+</body>
+</html>
